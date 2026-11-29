@@ -80,18 +80,17 @@ main {
 <style>
 .nzd2-section{--z-bg:var(--bg,#050607);--z-ln:var(--line,rgba(227,245,255,.117));--z-ln2:var(--line-2,rgba(215,228,254,.081));--z-lns:var(--line-strong,rgba(232,243,254,.198));--z-ink:var(--ink,#ECEEF0);--z-ink2:var(--ink-2,#B1B4B8);--z-ink3:var(--ink-3,#7F8386);--z-g:var(--green,#76B900);--z-g2:var(--green-12,var(--green-2,#CAF0A7));--z-ok:var(--ok-soft,#131E09);--z-okl:var(--ok-line,#3F6114);--z-amb:#F5A623;--z-info:var(--info,#248FFF);--z-sf:var(--serif,"Source Serif 4","Iowan Old Style",Georgia,serif);--z-sn:var(--sans,"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);--z-mn:var(--mono,"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace);position:relative;width:100%;max-width:1096px;margin:0 auto;padding:clamp(26px,4.2vw,48px) clamp(12px,2.8vw,28px);box-sizing:border-box;background:transparent;border:0;text-align:left;line-height:1.4;color:var(--z-ink);font-family:var(--z-sn);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .nzd2-section *,.nzd2-section *::before,.nzd2-section *::after{box-sizing:border-box}
-.nzd2-section span{margin:0;padding:0;border:0;background:transparent;color:inherit;font-style:normal;text-transform:none}
+.nzd2-section span,.nzd2-section strong{margin:0;padding:0;border:0;background:transparent;color:inherit;font-style:normal;text-transform:none}
 .nzd2-section svg{background:transparent;border:0;padding:0;margin:0}
 .nzd2-head{text-align:center;margin:0 auto;max-width:900px;background:transparent;border:0;padding:0}
-.nzd2-eyebrow{margin:0 0 9px;padding:0;background:transparent;border:0;font:500 11px/1.4 var(--z-mn);letter-spacing:.08em;text-transform:uppercase;color:var(--z-ink3)}
 .nzd2-title{margin:0;padding:0 0 .06em;border:0;background:transparent;font-family:var(--z-sf);font-weight:430;font-style:normal;font-variation-settings:"opsz" 24;font-size:clamp(1.6rem,3.3vw,2.56rem);line-height:1.12;letter-spacing:-.022em;text-transform:none;text-wrap:balance;color:var(--z-ink)}
 .nzd2-section .nzd2-clause{display:inline-block;background:linear-gradient(180deg,#FFF 28%,#8A8F96 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nzd2-prompt-wrap{display:flex;flex-direction:column;align-items:center;margin-top:14px}
-.nzd2-prompt{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;max-width:100%;margin:0;padding:6px 15px;border-radius:999px;border:1px solid var(--z-ln);background:rgba(12,14,16,.74);color:var(--z-ink);font:500 12.5px/1.3 var(--z-sn);font-style:normal;text-transform:none;letter-spacing:-.005em;box-shadow:0 0 24px rgba(118,185,0,.06);transition:border-color .35s,box-shadow .35s}
+.nzd2-section .nzd2-sub{margin:10px auto 0;padding:0;border:0;background:transparent;max-width:640px;font-family:var(--z-sn);font-size:clamp(.9rem,1.35vw,1.02rem);font-weight:400;font-style:normal;line-height:1.5;letter-spacing:-.005em;text-transform:none;text-wrap:balance;color:#B8BCC2}
+.nzd2-section .nzd2-em{font-weight:500;color:var(--z-ink)}
+.nzd2-prompt-wrap{display:flex;flex-direction:column;align-items:center;margin-top:16px}
+.nzd2-prompt{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;margin:0;padding:6px 15px;border-radius:999px;border:1px solid var(--z-ln);background:rgba(12,14,16,.74);color:var(--z-ink);font:500 12.5px/1.3 var(--z-sn);font-style:normal;text-transform:none;letter-spacing:-.005em;box-shadow:0 0 24px rgba(118,185,0,.06);transition:border-color .35s,box-shadow .35s}
 .nzd2-prompt.is-pulse{border-color:rgba(202,240,167,.38);box-shadow:0 0 28px rgba(118,185,0,.18)}
 .nzd2-section .nzd2-spark{width:13px;height:13px;flex:none;color:var(--z-g2);fill:currentColor;stroke:none;stroke-width:0}
-.nzd2-section .nzd2-prompt-k{font:500 10.5px/1.2 var(--z-mn);letter-spacing:.07em;text-transform:uppercase;color:var(--z-ink3);white-space:nowrap}
-.nzd2-section .nzd2-prompt-sep{color:var(--z-ink3);opacity:.55;font-size:11px;line-height:1}
 .nzd2-section .nzd2-prompt-v{color:var(--z-ink);font-weight:500}
 .nzd2-fork{display:block;width:100%;height:26px;overflow:visible;pointer-events:none}
 .nzd2-section .nzd2-fork path{fill:none;vector-effect:non-scaling-stroke}
@@ -145,7 +144,7 @@ main {
 .nzd2-pane--nano.is-done .nzd2-bar-fill--nano{box-shadow:0 0 12px rgba(118,185,0,.48)}
 .nzd2-bar-notch{position:absolute;top:-3px;bottom:-3px;width:1.5px;border-radius:1px;background:var(--z-g);box-shadow:0 0 6px rgba(118,185,0,.65);transform:translateX(-50%);pointer-events:none}
 .nzd2-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:2px 2px 0}
-.nzd2-legend{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;border:0;background:transparent;font:400 11.5px/1.3 var(--z-mn);letter-spacing:.01em;color:var(--z-ink2)}
+.nzd2-legend{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;border:0;background:transparent;font:400 12px/1.3 var(--z-sn);letter-spacing:0;color:#C4C8CE}
 .nzd2-section .nzd2-leg-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .nzd2-sw{display:block;width:26px;height:10px;flex:none;overflow:visible}
 .nzd2-section .nzd2-sw line{fill:none;stroke-linecap:round}
@@ -161,11 +160,10 @@ main {
 .nzd2-icon-btn[data-nzd2="replay"] svg,.nzd2-section .nzd2-status-check{fill:none;stroke:currentColor;stroke-width:1.5}
 @media (max-width:600px){
 .nzd2-section{padding:20px 12px 24px}
-.nzd2-eyebrow{font-size:10px;margin-bottom:6px}
 .nzd2-title{font-size:clamp(1.38rem,6vw,1.82rem)}
-.nzd2-prompt-wrap{margin-top:10px}
-.nzd2-prompt{padding:6px 12px;border-radius:14px;font-size:11.5px;gap:3px 6px}
-.nzd2-section .nzd2-prompt-k{font-size:9.5px}
+.nzd2-section .nzd2-sub{margin-top:8px;font-size:.875rem;line-height:1.45}
+.nzd2-prompt-wrap{margin-top:12px}
+.nzd2-prompt{padding:5px 13px;border-radius:999px;font-size:11.5px;gap:6px}
 .nzd2-section .nzd2-spark{width:11px;height:11px}
 .nzd2-fork{height:20px}
 .nzd2-stage{border-radius:14px}
@@ -183,14 +181,10 @@ main {
 .nzd2-section .nzd2-count{font-size:1.12rem}
 .nzd2-bar{margin-top:8px}
 .nzd2-controls{margin-top:12px;gap:10px}
-.nzd2-legend{gap:6px 14px;font-size:10.5px}
+.nzd2-legend{gap:6px 14px;font-size:11px}
 .nzd2-section .nzd2-leg-item{gap:6px}
 .nzd2-sw{width:22px}
 .nzd2-icon-btn{width:40px;height:40px}
-}
-@media (max-width:380px){
-.nzd2-section .nzd2-prompt-sep{display:none}
-.nzd2-section .nzd2-prompt-v{flex-basis:100%;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
 .nzd2-status.is-live .nzd2-status-dot{animation:none}
@@ -200,11 +194,11 @@ main {
 
 <section class="nzd2-section" aria-label="Detectron2 agent understanding trajectory comparison">
 <header class="nzd2-head">
-<p class="nzd2-eyebrow">Detectron2 · Agent understanding trajectory</p>
-<h2 class="nzd2-title"><span class="nzd2-clause">Less code to search.</span> <span class="nzd2-clause">Faster to understand.</span></h2>
+<h2 class="nzd2-title"><span class="nzd2-clause">Same task.</span> <span class="nzd2-clause">Shorter agent trajectory.</span></h2>
+<p class="nzd2-sub">Visualizing an agent’s <strong class="nzd2-em">understanding trajectory</strong> across Detectron2’s codebase graph.</p>
 </header>
 <div class="nzd2-prompt-wrap">
-<div class="nzd2-prompt" data-nzd2="prompt-pill"><svg class="nzd2-spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l1.65 4.45L14.1 7.3l-4.45 1.65L8 13.4 6.35 8.95 1.9 7.3l4.45-1.65z"/></svg><span class="nzd2-prompt-k">Understanding task</span><span class="nzd2-prompt-sep" aria-hidden="true">·</span><span class="nzd2-prompt-v">“Trace rotated box matching”</span></div>
+<div class="nzd2-prompt" data-nzd2="prompt-pill"><svg class="nzd2-spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l1.65 4.45L14.1 7.3l-4.45 1.65L8 13.4 6.35 8.95 1.9 7.3l4.45-1.65z"/></svg><span class="nzd2-prompt-v">“Trace rotated box matching”</span></div>
 <svg class="nzd2-fork" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true">
 <path class="nzd2-fork-line" d="M500 0v11q0 5-8 5H258q-8 0-8 5v7"/>
 <path class="nzd2-fork-line" d="M500 0v11q0 5 8 5h234q8 0 8 5v7"/>
