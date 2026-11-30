@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Fig. 4 · 星空风格候选</title>
+<title>Fig. 4 · 风格候选</title>
 <style>
   :root {
     --ground: #F4F5F7;
@@ -449,6 +449,10 @@
     aspect-ratio: 1788 / 648;
   }
 
+  .stage[data-mode="standalone"][data-variant="v6"] .stage-img {
+    aspect-ratio: 1812 / 672;
+  }
+
   .stage[data-mode="standalone"][data-mat="dark"][data-edge="rounded"] .stage-img {
     clip-path: inset(0.8% 0.36% round 1.9% / 4.8%);
   }
@@ -457,7 +461,8 @@
     border-radius: 10px;
   }
 
-  .stage[data-mode="standalone"][data-mat="dark"][data-variant="original"] .stage-img {
+  .stage[data-mode="standalone"][data-mat="dark"][data-variant="original"] .stage-img,
+  .stage[data-mode="standalone"][data-mat="dark"][data-variant="v6"] .stage-img {
     border-radius: 6px;
   }
 
@@ -784,7 +789,7 @@
   <div class="topbar-inner">
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
-      <span>Fig. 4 · 星空风格候选</span>
+      <span>Fig. 4 · 风格候选</span>
     </div>
     <div class="nav-wrap" id="navWrap">
       <nav class="nav-pills" id="navPills" aria-label="风格切换"></nav>
@@ -882,6 +887,7 @@
       id: "v1",
       label: "V1 纯黑星空",
       desc: "纯黑夜空配清晰星点，保留原图五色语义与衬线体。",
+      theme: "dark",
       edge: "rounded",
       pdf: "assets/v1/fig_firewall.pdf"
     },
@@ -889,6 +895,7 @@
       id: "v2",
       label: "V2 主页同款",
       desc: "对齐项目主页黑曜绿极简配色、暗底微星图与无衬线体。",
+      theme: "dark",
       edge: "rounded",
       pdf: "assets/v2/fig_firewall.pdf"
     },
@@ -896,6 +903,7 @@
       id: "v3",
       label: "V3 星轨羽化",
       desc: "呼应首页羽化柔边，配发光星轨连线与角色星芒光环。",
+      theme: "dark",
       edge: "feathered",
       pdf: "assets/v3/fig_firewall.pdf"
     },
@@ -903,6 +911,7 @@
       id: "v4",
       label: "V4 深蓝天文",
       desc: "深蓝天文星图夜空配磨砂卡片，在白纸上更温润耐看。",
+      theme: "dark",
       edge: "rounded",
       pdf: "assets/v4/fig_firewall.pdf"
     },
@@ -910,13 +919,31 @@
       id: "v5",
       label: "V5 极简羽化",
       desc: "极简轻细线框加羽化柔边，双栏论文阅读负担最小。",
+      theme: "dark",
       edge: "feathered",
       pdf: "assets/v5/fig_firewall.pdf"
+    },
+    {
+      id: "v6",
+      label: "V6 规范浅色",
+      desc: "严格按设计规范浅色 12 级色阶与三款字体（Source Serif 4 / DM Sans / Geist Mono）绘制。",
+      theme: "light",
+      edge: "plain",
+      pdf: "assets/v6/fig_firewall.pdf"
+    },
+    {
+      id: "v7",
+      label: "V7 规范深色",
+      desc: "严格按设计规范深色 12 级色阶与三款字体绘制，配克制黑曜星空背景。",
+      theme: "dark",
+      edge: "rounded",
+      pdf: "assets/v7/fig_firewall.pdf"
     },
     {
       id: "original",
       label: "原版白底",
       desc: "当前论文第 4 页原版白底图 4，作对照基准。",
+      theme: "light",
       edge: "plain",
       pdf: null
     }
@@ -982,6 +1009,18 @@
   function updateNavFade() {
     var atEnd = navPills.scrollLeft + navPills.clientWidth >= navPills.scrollWidth - 6;
     navWrap.classList.toggle("at-end", atEnd);
+  }
+
+  function centerActivePill(pillEl) {
+    if (!pillEl) return;
+    var maxScroll = Math.max(0, navPills.scrollWidth - navPills.clientWidth);
+    if (maxScroll <= 0) {
+      updateNavFade();
+      return;
+    }
+    var target = pillEl.offsetLeft - (navPills.clientWidth - pillEl.offsetWidth) / 2;
+    navPills.scrollLeft = Math.max(0, Math.min(maxScroll, target));
+    updateNavFade();
   }
 
   function swapStageImage(nextSrc, altText) {
@@ -1130,25 +1169,25 @@
 
   function render() {
     var pills = navPills.querySelectorAll(".pill");
+    var activePill = null;
     for (var i = 0; i < pills.length; i++) {
       var isAct = pills[i].dataset.tab === state.tab;
       pills[i].classList.toggle("active", isAct);
       if (isAct) {
         pills[i].setAttribute("aria-current", "page");
-        if (typeof pills[i].scrollIntoView === "function") {
-          pills[i].scrollIntoView({ inline: "nearest", block: "nearest" });
-        }
+        activePill = pills[i];
       } else {
         pills[i].removeAttribute("aria-current");
       }
     }
+    centerActivePill(activePill);
 
     if (state.tab === "all") {
       buildAllGrid();
       variantView.classList.add("hidden");
       allView.classList.remove("hidden");
-      document.title = "全部对比 · Fig. 4 星空风格候选";
-      requestAnimationFrame(updateNavFade);
+      document.title = "全部对比 · Fig. 4 风格候选";
+      requestAnimationFrame(function () { centerActivePill(activePill); });
       return;
     }
 
@@ -1164,7 +1203,7 @@
 
     vTitle.textContent = item.label;
     vDesc.textContent = item.desc;
-    document.title = item.label + " · Fig. 4 星空风格候选";
+    document.title = item.label + " · Fig. 4 风格候选";
 
     compareTag.classList.toggle("hidden", !state.comparing);
     compareBtn.classList.toggle("hidden", isBaseline);
@@ -1200,12 +1239,15 @@
     var nextSrc = imgPath(shownId, state.mode);
     swapStageImage(nextSrc, shownItem.label + " — " + MODE_LABELS[state.mode]);
     stageMeta.textContent = shownItem.label + " · " + MODE_LABELS[state.mode] + "（点击图片放大）";
-    requestAnimationFrame(updateNavFade);
+    requestAnimationFrame(function () { centerActivePill(activePill); });
   }
 
   function selectTab(tabId, updateUrl) {
     state.tab = tabId;
     state.comparing = false;
+    if (ITEM_MAP[tabId] && ITEM_MAP[tabId].theme === "light") {
+      state.mat = "white";
+    }
     if (updateUrl) setHash(tabId);
     render();
   }
@@ -1304,6 +1346,9 @@
   window.addEventListener("hashchange", function () {
     state.tab = parseHash();
     state.comparing = false;
+    if (ITEM_MAP[state.tab] && ITEM_MAP[state.tab].theme === "light") {
+      state.mat = "white";
+    }
     render();
   });
 
