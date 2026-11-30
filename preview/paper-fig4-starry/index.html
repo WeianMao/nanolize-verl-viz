@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Fig. 4 · 风格候选</title>
+<title>Fig. 4 · 候选方案</title>
 <style>
   :root {
     --ground: #F4F5F7;
@@ -19,10 +19,6 @@
     --pill-hover: rgba(15, 23, 42, 0.09);
     --active-bg: #111827;
     --active-ink: #FFFFFF;
-    --accent: #0F766E;
-    --compare-bg: #FEF3C7;
-    --compare-border: #F59E0B;
-    --compare-ink: #92400E;
     --shadow-sheet: 0 8px 30px rgba(15, 23, 42, 0.08);
     --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.06);
     --radius-sheet: 12px;
@@ -66,19 +62,20 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(244, 245, 247, 0.9);
+    background: rgba(244, 245, 247, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
 
   .topbar-inner {
-    max-width: 1280px;
+    max-width: 1380px;
     margin: 0 auto;
-    padding: 10px 16px;
+    padding: 10px 18px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    justify-content: space-between;
+    gap: 16px;
   }
 
   .brand {
@@ -104,7 +101,7 @@
 
   .nav-wrap {
     position: relative;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-width: 0;
   }
 
@@ -115,7 +112,7 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding: 2px 4px 2px 2px;
+    padding: 2px;
   }
 
   .nav-pills::-webkit-scrollbar {
@@ -128,7 +125,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 24px;
+    width: 20px;
     pointer-events: none;
     transition: opacity 0.12s ease;
   }
@@ -146,11 +143,11 @@
   .nav-wrap::after {
     right: 0;
     background: linear-gradient(to right, rgba(244, 245, 247, 0), rgba(244, 245, 247, 0.96));
-    opacity: 1;
+    opacity: 0;
   }
 
-  .nav-wrap.at-end::after {
-    opacity: 0;
+  .nav-wrap.has-right::after {
+    opacity: 1;
   }
 
   .pill {
@@ -159,7 +156,7 @@
     align-items: center;
     justify-content: center;
     min-height: 36px;
-    padding: 0 13px;
+    padding: 0 14px;
     border-radius: 999px;
     border: 1px solid transparent;
     background: var(--pill-bg);
@@ -186,6 +183,7 @@
 
   .pill:focus-visible,
   .seg-btn:focus-visible,
+  .mat-btn:focus-visible,
   .act-btn:focus-visible,
   .card-btn:focus-visible,
   .lb-close:focus-visible {
@@ -195,19 +193,18 @@
 
   /* Main Container */
   .main {
-    max-width: 1280px;
+    max-width: 1380px;
     margin: 0 auto;
-    padding: 18px 16px 48px;
+    padding: 20px 18px 48px;
   }
 
   .hidden {
     display: none !important;
   }
 
-  /* Variant Info Strip */
-  .info-strip {
-    max-width: 1120px;
-    margin: 0 auto 14px;
+  /* Overview Grid (#all) */
+  .all-head {
+    margin: 0 0 18px;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -215,12 +212,151 @@
     gap: 6px 16px;
   }
 
-  .info-left {
+  .all-head h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .all-head p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: #FFFFFF;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .card-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1654 / 1555;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.25s ease;
+  }
+
+  .card-media:hover img {
+    transform: scale(1.012);
+  }
+
+  .card-body {
+    padding: 14px 16px 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 550;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .card-btn:hover {
+    background: var(--surface-subtle);
+    border-color: rgba(15, 23, 42, 0.28);
+  }
+
+  .card-btn.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .card-btn.primary:hover {
+    background: #1F2937;
+  }
+
+  /* Single Variant Review View */
+  .info-strip {
+    max-width: 1120px;
+    margin: 0 auto 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 6px 12px;
-    min-width: 0;
   }
 
   .v-title {
@@ -235,27 +371,6 @@
     margin: 0;
     font-size: 14px;
     color: var(--ink-2);
-  }
-
-  .compare-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--compare-bg);
-    border: 1px solid rgba(245, 158, 11, 0.45);
-    color: var(--compare-ink);
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .compare-tag-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #D97706;
   }
 
   /* Control Bar */
@@ -291,7 +406,7 @@
     border-radius: 7px;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
   }
 
   .seg-btn:hover {
@@ -335,7 +450,7 @@
     align-items: center;
     gap: 5px;
     white-space: nowrap;
-    transition: background-color 0.14s ease, color 0.14s ease;
+    transition: background-color 0.12s ease, color 0.12s ease;
   }
 
   .mat-btn.active {
@@ -371,18 +486,12 @@
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
   }
 
   .act-btn:hover {
     background: #F9FAFB;
     border-color: rgba(15, 23, 42, 0.28);
-  }
-
-  .act-btn.comparing {
-    background: var(--ink);
-    color: #FFFFFF;
-    border-color: var(--ink);
   }
 
   .act-btn svg {
@@ -405,7 +514,7 @@
     border-radius: var(--radius-sheet);
     box-shadow: var(--shadow-sheet);
     overflow: hidden;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
   }
 
   .stage[data-mode="paper"] {
@@ -455,40 +564,11 @@
   }
 
   .stage[data-mode="standalone"] .stage-img {
-    aspect-ratio: 1878 / 732;
+    aspect-ratio: 1896 / 744;
     object-fit: contain;
   }
 
-  .stage[data-mode="standalone"][data-variant="original"] .stage-img {
-    aspect-ratio: 1788 / 648;
-  }
-
-  .stage[data-mode="standalone"][data-variant="v6"] .stage-img,
-  .stage[data-mode="standalone"][data-variant="v8"] .stage-img,
-  .stage[data-mode="standalone"][data-variant="v9"] .stage-img,
-  .stage[data-mode="standalone"][data-variant="v10"] .stage-img {
-    aspect-ratio: 1812 / 672;
-  }
-
-  .stage[data-mode="standalone"][data-variant="v11"] .stage-img {
-    aspect-ratio: 1866 / 720;
-  }
-
-  .stage[data-mode="standalone"][data-variant="v12"] .stage-img,
-  .stage[data-mode="standalone"][data-variant="v13"] .stage-img,
-  .stage[data-mode="standalone"][data-variant="v14"] .stage-img {
-    aspect-ratio: 1896 / 744;
-  }
-
-  .stage[data-mode="standalone"][data-mat="dark"][data-edge="rounded"] .stage-img {
-    clip-path: inset(0.8% 0.36% round 1.9% / 4.8%);
-  }
-
-  .stage[data-mode="standalone"][data-mat="dark"][data-edge="feathered"] .stage-img {
-    border-radius: 10px;
-  }
-
-  .stage[data-mode="standalone"][data-mat="dark"][data-light="true"] .stage-img {
+  .stage[data-mode="standalone"][data-mat="dark"] .stage-img {
     border-radius: 6px;
   }
 
@@ -524,187 +604,6 @@
     gap: 12px;
     font-size: 12px;
     color: var(--ink-3);
-  }
-
-  /* All Comparison Grid (#all) */
-  .all-head {
-    margin: 0 0 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px 16px;
-  }
-
-  .all-head h1 {
-    margin: 0;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  .all-head p {
-    margin: 0;
-    font-size: 13.5px;
-    color: var(--ink-2);
-  }
-
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 18px;
-  }
-
-  .filter-chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 0 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--ink-2);
-    font-size: 13px;
-    font-weight: 550;
-    text-decoration: none;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease;
-  }
-
-  .filter-chip:hover {
-    background: var(--surface-subtle);
-    color: var(--ink);
-  }
-
-  .filter-chip.active,
-  .filter-chip.active:hover {
-    background: var(--active-bg);
-    border-color: var(--active-bg);
-    color: var(--active-ink);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
-  }
-
-  .filter-chip:focus-visible {
-    outline: 2px solid #2563EB;
-    outline-offset: 2px;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  @media (min-width: 1024px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .card-media {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    background: #FFFFFF;
-    cursor: zoom-in;
-    overflow: hidden;
-  }
-
-  .card-media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1654 / 1555;
-    object-fit: cover;
-    object-position: top center;
-    transition: transform 0.25s ease;
-  }
-
-  .card-media:hover img {
-    transform: scale(1.012);
-  }
-
-  .card-body {
-    padding: 14px 16px 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .card-top {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .card-title {
-    margin: 0;
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .card-desc {
-    margin: 0;
-    font-size: 13px;
-    color: var(--ink-2);
-  }
-
-  .card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .card-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 34px;
-    padding: 0 12px;
-    border-radius: 8px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 12.5px;
-    font-weight: 550;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background-color 0.14s ease, border-color 0.14s ease;
-  }
-
-  .card-btn:hover {
-    background: var(--surface-subtle);
-    border-color: rgba(15, 23, 42, 0.28);
-  }
-
-  .card-btn.primary {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #FFFFFF;
-  }
-
-  .card-btn.primary:hover {
-    background: #1F2937;
   }
 
   /* Zoom Lightbox */
@@ -811,12 +710,14 @@
       padding: 14px 12px 40px;
     }
 
-    .v-title {
+    .v-title,
+    .all-head h1 {
       font-size: 17.5px;
     }
 
-    .v-desc {
-      font-size: 13.5px;
+    .v-desc,
+    .all-head p {
+      font-size: 13px;
     }
 
     .controls {
@@ -859,26 +760,29 @@
   <div class="topbar-inner">
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
-      <span>Fig. 4 · 风格候选</span>
+      <span>Fig. 4 · 候选方案</span>
     </div>
     <div class="nav-wrap" id="navWrap">
-      <nav class="nav-pills" id="navPills" aria-label="风格切换"></nav>
+      <nav class="nav-pills" id="navPills" aria-label="方案切换"></nav>
     </div>
   </div>
 </header>
 
 <main class="main">
-  <!-- Single Variant Review View -->
-  <section id="variantView" aria-live="polite">
+  <!-- Overview Comparison Grid (#all — default) -->
+  <section id="allView" aria-label="总览对比">
+    <div class="all-head">
+      <h1>总览对比</h1>
+      <p>统一展示论文第 4 页白纸上下文（图 4 + 标题 + 正文），点击图片可全屏放大。</p>
+    </div>
+    <div class="grid" id="allGrid"></div>
+  </section>
+
+  <!-- Single Variant Review View (#1, #2, #3) -->
+  <section id="variantView" class="hidden" aria-live="polite">
     <div class="info-strip">
-      <div class="info-left">
-        <h1 class="v-title" id="vTitle">V1 纯黑星空</h1>
-        <p class="v-desc" id="vDesc"></p>
-      </div>
-      <span class="compare-tag hidden" id="compareTag">
-        <span class="compare-tag-dot" aria-hidden="true"></span>
-        <span>正在对照：原版白底</span>
-      </span>
+      <h1 class="v-title" id="vTitle">1 · 羽化无框</h1>
+      <p class="v-desc" id="vDesc"></p>
     </div>
 
     <div class="controls">
@@ -894,16 +798,7 @@
           <button type="button" class="mat-btn" data-mat="dark"><span class="swatch swatch-dark" aria-hidden="true"></span>黑底</button>
         </div>
 
-        <button type="button" class="act-btn" id="compareBtn" aria-pressed="false">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
-            <path d="M11 4h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/>
-            <path d="M8 2v12"/>
-          </svg>
-          <span id="compareLabel">对比原版</span>
-        </button>
-
-        <a class="act-btn" id="pdfLink" href="assets/v1/fig_firewall.pdf" target="_blank" rel="noopener">
+        <a class="act-btn" id="pdfLink" href="assets/1/fig_firewall.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8 2.5v7.5"/>
             <path d="M5 7.5 8 10.5 11 7.5"/>
@@ -915,9 +810,9 @@
     </div>
 
     <div class="stage-wrap">
-      <div class="stage" id="stage" data-mode="paper" data-mat="white" data-variant="v1" data-edge="rounded">
+      <div class="stage" id="stage" data-mode="paper" data-mat="white">
         <button type="button" class="stage-img-btn" id="stageBtn" aria-label="点击放大查看图片">
-          <img class="stage-img" id="stageImg" src="assets/v1/page4-paper.png" alt="V1 纯黑星空 — 整页 A4" decoding="sync">
+          <img class="stage-img" id="stageImg" src="assets/1/page4-paper.png" alt="1 · 羽化无框 — 整页 A4" decoding="sync">
           <span class="zoom-hint" aria-hidden="true">点击放大</span>
         </button>
       </div>
@@ -925,22 +820,8 @@
 
     <div class="stage-foot">
       <span id="stageMeta">点击图片可全屏放大</span>
-      <span>支持键盘 ← / → 切换候选</span>
+      <span>支持键盘 ← / → 切换方案 1 ↔ 2 ↔ 3</span>
     </div>
-  </section>
-
-  <!-- All Comparison Grid View -->
-  <section id="allView" class="hidden" aria-label="全部候选对比">
-    <div class="all-head">
-      <h1 id="allTitle">全部方案一览</h1>
-      <p>统一展示第 4 页原版白纸上下文（图 4 + 标题 + 正文），点击图片可全屏放大。</p>
-    </div>
-    <div class="filter-bar" id="allFilters" role="tablist" aria-label="方案分组筛选">
-      <a class="filter-chip active" href="#all" data-all="all" role="tab" aria-selected="true">全部 (15)</a>
-      <a class="filter-chip" href="#all-light" data-all="all-light" role="tab" aria-selected="false">浅色 V6 系 (9)</a>
-      <a class="filter-chip" href="#all-dark" data-all="all-dark" role="tab" aria-selected="false">深色星空系 (6)</a>
-    </div>
-    <div class="grid" id="allGrid"></div>
   </section>
 </main>
 
@@ -959,148 +840,35 @@
 
   var ITEMS = [
     {
-      id: "v1",
-      label: "V1 纯黑星空",
-      desc: "纯黑夜空配清晰星点，保留原图五色语义与衬线体。",
-      isLight: false,
-      edge: "rounded",
-      pdf: "assets/v1/fig_firewall.pdf"
+      id: "1",
+      label: "1 · 羽化无框",
+      desc: "去掉外框线，浅色底晕与星轨弧线平滑羽化融入白纸。",
+      pdf: "assets/1/fig_firewall.pdf"
     },
     {
-      id: "v2",
-      label: "V2 主页同款",
-      desc: "对齐项目主页黑曜绿极简配色、暗底微星图与无衬线体。",
-      isLight: false,
-      edge: "rounded",
-      pdf: "assets/v2/fig_firewall.pdf"
+      id: "2",
+      label: "2 · 极淡微框",
+      desc: "极淡虚线柔框配羽化微晕，保留轻边界对齐感。",
+      pdf: "assets/2/fig_firewall.pdf"
     },
     {
-      id: "v3",
-      label: "V3 星轨羽化",
-      desc: "呼应首页羽化柔边，配发光星轨连线与角色星芒光环。",
-      isLight: false,
-      edge: "feathered",
-      pdf: "assets/v3/fig_firewall.pdf"
-    },
-    {
-      id: "v4",
-      label: "V4 深蓝天文",
-      desc: "深蓝天文星图夜空配磨砂卡片，在白纸上更温润耐看。",
-      isLight: false,
-      edge: "rounded",
-      pdf: "assets/v4/fig_firewall.pdf"
-    },
-    {
-      id: "v5",
-      label: "V5 极简羽化",
-      desc: "极简轻细线框加羽化柔边，双栏论文阅读负担最小。",
-      isLight: false,
-      edge: "feathered",
-      pdf: "assets/v5/fig_firewall.pdf"
-    },
-    {
-      id: "v6",
-      label: "V6 规范浅色",
-      desc: "严格按设计规范浅色 12 级色阶与三款字体（Source Serif 4 / DM Sans / Geist Mono）绘制。",
-      isLight: true,
-      edge: "plain",
-      pdf: "assets/v6/fig_firewall.pdf"
-    },
-    {
-      id: "v7",
-      label: "V7 规范深色",
-      desc: "严格按设计规范深色 12 级色阶与三款字体绘制，配克制黑曜星空背景。",
-      isLight: false,
-      edge: "rounded",
-      pdf: "assets/v7/fig_firewall.pdf"
-    },
-    {
-      id: "v8",
-      label: "V8 浅色·原字无星",
-      desc: "V6 规范浅色配色 + 论文原版衬线体，无星星装饰（纯净基准版）。",
-      isLight: true,
-      edge: "plain",
-      pdf: "assets/v8/fig_firewall.pdf"
-    },
-    {
-      id: "v9",
-      label: "V9 浅色·极简星芒",
-      desc: "V6 浅色 + 原版衬线体，空白角落点缀稀疏四角星芒与微星点。",
-      isLight: true,
-      edge: "plain",
-      pdf: "assets/v9/fig_firewall.pdf"
-    },
-    {
-      id: "v10",
-      label: "V10 浅色·淡星图",
-      desc: "V6 浅色 + 原版衬线体，背景融入极淡星图连线呼应图 1 风格。",
-      isLight: true,
-      edge: "plain",
-      pdf: "assets/v10/fig_firewall.pdf"
-    },
-    {
-      id: "v11",
-      label: "V11 浅色·星轨微晕",
-      desc: "V6 浅色 + 原版衬线体，浅色天文图框配柔和微晕、细星轨弧与星点。",
-      isLight: true,
-      edge: "plain",
-      pdf: "assets/v11/fig_firewall.pdf"
-    },
-    {
-      id: "v12",
-      label: "V12 柔边·羽化无框",
-      desc: "基于 V11 去掉外框线，浅色底晕与星轨弧线平滑羽化融入白纸。",
-      isLight: true,
-      edge: "plain",
-      pdf: "assets/v12/fig_firewall.pdf"
-    },
-    {
-      id: "v13",
-      label: "V13 柔边·极淡微框",
-      desc: "基于 V11 改为极淡虚线柔框配羽化微晕，外边界弱化约 80%。",
-      isLight: true,
-      edge: "plain",
-      pdf: "assets/v13/fig_firewall.pdf"
-    },
-    {
-      id: "v14",
-      label: "V14 柔边·无框星云",
-      desc: "彻底去掉矩形底板，纯白纸上漫散柔和星云光晕与渐隐星轨。",
-      isLight: true,
-      edge: "plain",
-      pdf: "assets/v14/fig_firewall.pdf"
-    },
-    {
-      id: "original",
-      label: "原版白底",
-      desc: "当前论文第 4 页原版白底图 4，作对照基准。",
-      isLight: true,
-      edge: "plain",
-      pdf: null
+      id: "3",
+      label: "3 · 无框星云",
+      desc: "去掉矩形底板，纯白纸上漫散柔和星云微晕与渐隐星轨。",
+      pdf: "assets/3/fig_firewall.pdf"
     }
   ];
 
-  var ALL_GROUPS = {
-    "all": {
-      heading: "全部方案一览",
-      docTitle: "全部对比 · Fig. 4 风格候选",
-      ids: ITEMS.map(function (it) { return it.id; })
-    },
-    "all-light": {
-      heading: "浅色 V6 系对比",
-      docTitle: "浅色 V6 系对比 · Fig. 4 风格候选",
-      ids: ["v12", "v13", "v14", "v11", "v8", "v9", "v10", "v6", "original"]
-    },
-    "all-dark": {
-      heading: "深色星空系对比",
-      docTitle: "深色星空系对比 · Fig. 4 风格候选",
-      ids: ["v1", "v2", "v3", "v4", "v5", "v7"]
-    }
-  };
+  var TABS = [{ id: "all", label: "总览对比" }].concat(
+    ITEMS.map(function (it) { return { id: it.id, label: it.label }; })
+  );
 
-  var TABS = ITEMS.map(function (it) {
-    return { id: it.id, label: it.label };
-  }).concat([{ id: "all", label: "全部对比" }]);
+  var HASH_ALIASES = {
+    "1": "1", "v1": "1", "v12": "1",
+    "2": "2", "v2": "2", "v13": "2",
+    "3": "3", "v3": "3", "v14": "3",
+    "all": "all", "all-light": "all", "all-dark": "all"
+  };
 
   var MODE_FILES = {
     paper: "page4-paper.png",
@@ -1118,28 +886,20 @@
   ITEMS.forEach(function (it) { ITEM_MAP[it.id] = it; });
 
   var state = {
-    tab: "v1",
+    tab: "all",
     mode: "paper",
     mat: "white",
-    comparing: false,
-    lbOpen: false,
-    lbSrc: "",
-    lbCaption: ""
+    lbOpen: false
   };
 
   var navWrap = document.getElementById("navWrap");
   var navPills = document.getElementById("navPills");
-  var variantView = document.getElementById("variantView");
   var allView = document.getElementById("allView");
-  var allTitle = document.getElementById("allTitle");
   var allGrid = document.getElementById("allGrid");
-  var filterChips = Array.prototype.slice.call(document.querySelectorAll(".filter-chip[data-all]"));
+  var variantView = document.getElementById("variantView");
   var vTitle = document.getElementById("vTitle");
   var vDesc = document.getElementById("vDesc");
-  var compareTag = document.getElementById("compareTag");
   var matGroup = document.getElementById("matGroup");
-  var compareBtn = document.getElementById("compareBtn");
-  var compareLabel = document.getElementById("compareLabel");
   var pdfLink = document.getElementById("pdfLink");
   var stage = document.getElementById("stage");
   var stageBtn = document.getElementById("stageBtn");
@@ -1153,15 +913,34 @@
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn[data-mode]"));
   var matBtns = Array.prototype.slice.call(document.querySelectorAll(".mat-btn[data-mat]"));
   var lastFocused = null;
-  var renderedAllGroup = null;
+  var allBuilt = false;
   var imgCache = {};
   var swapSeq = 0;
 
+  function imgPath(id, mode) {
+    return "assets/" + id + "/" + MODE_FILES[mode];
+  }
+
+  function parseHash() {
+    var raw = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(HASH_ALIASES, raw) ? HASH_ALIASES[raw] : "all";
+  }
+
+  function setHash(tabId) {
+    if (location.hash !== "#" + tabId) {
+      try {
+        history.replaceState(null, "", "#" + tabId);
+      } catch (e) {
+        location.hash = "#" + tabId;
+      }
+    }
+  }
+
   function updateNavFade() {
     var hasLeft = navPills.scrollLeft > 4;
-    var atEnd = navPills.scrollLeft + navPills.clientWidth >= navPills.scrollWidth - 6;
+    var hasRight = navPills.scrollLeft + navPills.clientWidth < navPills.scrollWidth - 6;
     navWrap.classList.toggle("has-left", hasLeft);
-    navWrap.classList.toggle("at-end", atEnd);
+    navWrap.classList.toggle("has-right", hasRight);
   }
 
   function centerActivePill(pillEl) {
@@ -1200,33 +979,6 @@
     if (!loader.src) loader.src = nextSrc;
   }
 
-  function imgPath(id, mode) {
-    return "assets/" + id + "/" + MODE_FILES[mode];
-  }
-
-  function isAllTab(tabId) {
-    return Object.prototype.hasOwnProperty.call(ALL_GROUPS, tabId);
-  }
-
-  function parseHash() {
-    var h = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
-    if (isAllTab(h)) return h;
-    for (var i = 0; i < TABS.length; i++) {
-      if (TABS[i].id === h) return h;
-    }
-    return "v1";
-  }
-
-  function setHash(tabId) {
-    if (location.hash !== "#" + tabId) {
-      try {
-        history.replaceState(null, "", "#" + tabId);
-      } catch (e) {
-        location.hash = "#" + tabId;
-      }
-    }
-  }
-
   function buildNav() {
     var frag = document.createDocumentFragment();
     TABS.forEach(function (t) {
@@ -1244,15 +996,11 @@
     navPills.appendChild(frag);
   }
 
-  function renderAllGrid(groupId) {
-    var grp = ALL_GROUPS[groupId] || ALL_GROUPS.all;
-    if (renderedAllGroup === groupId) return;
-    renderedAllGroup = groupId;
-    allGrid.innerHTML = "";
+  function buildAllGrid() {
+    if (allBuilt) return;
+    allBuilt = true;
     var frag = document.createDocumentFragment();
-    grp.ids.forEach(function (id) {
-      var item = ITEM_MAP[id];
-      if (!item) return;
+    ITEMS.forEach(function (item) {
       var card = document.createElement("article");
       card.className = "card";
       card.dataset.card = item.id;
@@ -1264,7 +1012,6 @@
       var img = document.createElement("img");
       img.src = imgPath(item.id, "top");
       img.alt = item.label + " — 图+标题预览";
-      img.loading = "lazy";
       img.decoding = "async";
       mediaBtn.appendChild(img);
       mediaBtn.addEventListener("click", function () {
@@ -1308,18 +1055,16 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
+      var aPdf = document.createElement("a");
+      aPdf.className = "card-btn";
+      aPdf.href = item.pdf;
+      aPdf.target = "_blank";
+      aPdf.rel = "noopener";
+      aPdf.textContent = "PDF";
+
       actions.appendChild(btnPage);
       actions.appendChild(btnHi);
-
-      if (item.pdf) {
-        var aPdf = document.createElement("a");
-        aPdf.className = "card-btn";
-        aPdf.href = item.pdf;
-        aPdf.target = "_blank";
-        aPdf.rel = "noopener";
-        aPdf.textContent = "PDF";
-        actions.appendChild(aPdf);
-      }
+      actions.appendChild(aPdf);
 
       body.appendChild(top);
       body.appendChild(actions);
@@ -1331,11 +1076,10 @@
   }
 
   function render() {
-    var navTarget = isAllTab(state.tab) ? "all" : state.tab;
     var pills = navPills.querySelectorAll(".pill");
     var activePill = null;
     for (var i = 0; i < pills.length; i++) {
-      var isAct = pills[i].dataset.tab === navTarget;
+      var isAct = pills[i].dataset.tab === state.tab;
       pills[i].classList.toggle("active", isAct);
       if (isAct) {
         pills[i].setAttribute("aria-current", "page");
@@ -1346,18 +1090,11 @@
     }
     centerActivePill(activePill);
 
-    if (isAllTab(state.tab)) {
-      var grp = ALL_GROUPS[state.tab];
-      renderAllGrid(state.tab);
-      allTitle.textContent = grp.heading;
-      filterChips.forEach(function (ch) {
-        var on = ch.dataset.all === state.tab;
-        ch.classList.toggle("active", on);
-        ch.setAttribute("aria-selected", on ? "true" : "false");
-      });
+    if (state.tab === "all") {
+      buildAllGrid();
       variantView.classList.add("hidden");
       allView.classList.remove("hidden");
-      document.title = grp.docTitle;
+      document.title = "Fig. 4 · 候选方案";
       requestAnimationFrame(function () { centerActivePill(activePill); });
       return;
     }
@@ -1366,28 +1103,10 @@
     variantView.classList.remove("hidden");
 
     var item = ITEM_MAP[state.tab] || ITEMS[0];
-    var isBaseline = item.id === "original";
-    if (isBaseline) state.comparing = false;
-
-    var shownId = state.comparing ? "original" : item.id;
-    var shownItem = ITEM_MAP[shownId];
-
     vTitle.textContent = item.label;
     vDesc.textContent = item.desc;
-    document.title = item.label + " · Fig. 4 风格候选";
-
-    compareTag.classList.toggle("hidden", !state.comparing);
-    compareBtn.classList.toggle("hidden", isBaseline);
-    compareBtn.classList.toggle("comparing", state.comparing);
-    compareBtn.setAttribute("aria-pressed", state.comparing ? "true" : "false");
-    compareLabel.textContent = state.comparing ? "返回 " + item.id.toUpperCase() : "对比原版";
-
-    if (item.pdf) {
-      pdfLink.classList.remove("hidden");
-      pdfLink.href = item.pdf;
-    } else {
-      pdfLink.classList.add("hidden");
-    }
+    document.title = item.label + " · Fig. 4 候选方案";
+    pdfLink.href = item.pdf;
 
     matGroup.classList.toggle("hidden", state.mode !== "standalone");
 
@@ -1404,22 +1123,16 @@
     var activeMat = state.mode === "standalone" ? state.mat : "white";
     stage.dataset.mode = state.mode;
     stage.dataset.mat = activeMat;
-    stage.dataset.variant = shownId;
-    stage.dataset.edge = shownItem.edge;
-    stage.dataset.light = shownItem.isLight ? "true" : "false";
 
-    var nextSrc = imgPath(shownId, state.mode);
-    swapStageImage(nextSrc, shownItem.label + " — " + MODE_LABELS[state.mode]);
-    stageMeta.textContent = shownItem.label + " · " + MODE_LABELS[state.mode] + "（点击图片放大）";
+    var nextSrc = imgPath(item.id, state.mode);
+    swapStageImage(nextSrc, item.label + " — " + MODE_LABELS[state.mode]);
+    stageMeta.textContent = item.label + " · " + MODE_LABELS[state.mode] + "（点击图片放大）";
     requestAnimationFrame(function () { centerActivePill(activePill); });
   }
 
   function selectTab(tabId, updateUrl) {
     state.tab = tabId;
-    state.comparing = false;
-    if (ITEM_MAP[tabId] && ITEM_MAP[tabId].isLight) {
-      state.mat = "white";
-    }
+    state.mat = "white";
     if (updateUrl) setHash(tabId);
     render();
   }
@@ -1427,8 +1140,6 @@
   function openLightbox(src, caption, matKind) {
     lastFocused = document.activeElement;
     state.lbOpen = true;
-    state.lbSrc = src;
-    state.lbCaption = caption;
     lbImg.src = src;
     lbImg.alt = caption;
     lbCap.textContent = caption;
@@ -1451,7 +1162,7 @@
   }
 
   function preloadImages() {
-    var order = ["paper", "top", "standalone"];
+    var order = ["top", "paper", "standalone"];
     var urls = [];
     order.forEach(function (m) {
       ITEMS.forEach(function (it) {
@@ -1461,8 +1172,7 @@
     var idx = 0;
     function step() {
       if (idx >= urls.length) return;
-      var batch = 3;
-      for (var k = 0; k < batch && idx < urls.length; k++, idx++) {
+      for (var k = 0; k < 3 && idx < urls.length; k++, idx++) {
         var u = urls[idx];
         if (!imgCache[u]) {
           var im = new Image();
@@ -1471,14 +1181,12 @@
           imgCache[u] = im;
         }
       }
-      if (idx < urls.length) {
-        setTimeout(step, 180);
-      }
+      if (idx < urls.length) setTimeout(step, 140);
     }
     if (typeof requestIdleCallback === "function") {
-      requestIdleCallback(step, { timeout: 1200 });
+      requestIdleCallback(step, { timeout: 1000 });
     } else {
-      setTimeout(step, 300);
+      setTimeout(step, 250);
     }
   }
 
@@ -1497,24 +1205,10 @@
     });
   });
 
-  filterChips.forEach(function (ch) {
-    ch.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      selectTab(ch.dataset.all, true);
-    });
-  });
-
-  compareBtn.addEventListener("click", function () {
-    if (state.tab === "original" || isAllTab(state.tab)) return;
-    state.comparing = !state.comparing;
-    render();
-  });
-
   stageBtn.addEventListener("click", function () {
-    var shownId = state.comparing ? "original" : state.tab;
-    var shownItem = ITEM_MAP[shownId] || ITEMS[0];
+    var item = ITEM_MAP[state.tab] || ITEMS[0];
     var matKind = state.mode === "standalone" && state.mat === "dark" ? "dark" : "light";
-    openLightbox(imgPath(shownId, state.mode), shownItem.label + " · " + MODE_LABELS[state.mode], matKind);
+    openLightbox(imgPath(item.id, state.mode), item.label + " · " + MODE_LABELS[state.mode], matKind);
   });
 
   lbClose.addEventListener("click", closeLightbox);
@@ -1523,11 +1217,10 @@
   });
 
   window.addEventListener("hashchange", function () {
+    var raw = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
     state.tab = parseHash();
-    state.comparing = false;
-    if (ITEM_MAP[state.tab] && ITEM_MAP[state.tab].isLight) {
-      state.mat = "white";
-    }
+    state.mat = "white";
+    if (raw && raw !== state.tab) setHash(state.tab);
     render();
   });
 
@@ -1543,16 +1236,18 @@
     var tag = (ev.target && ev.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
-      var curTab = isAllTab(state.tab) ? "all" : state.tab;
-      var cur = 0;
-      for (var i = 0; i < TABS.length; i++) {
-        if (TABS[i].id === curTab) { cur = i; break; }
+      var ids = ["1", "2", "3"];
+      var cur = ids.indexOf(state.tab);
+      var nextId;
+      if (cur === -1) {
+        nextId = ev.key === "ArrowRight" ? "1" : "3";
+      } else {
+        nextId = ev.key === "ArrowRight"
+          ? ids[(cur + 1) % ids.length]
+          : ids[(cur - 1 + ids.length) % ids.length];
       }
-      var next = ev.key === "ArrowRight"
-        ? (cur + 1) % TABS.length
-        : (cur - 1 + TABS.length) % TABS.length;
       ev.preventDefault();
-      selectTab(TABS[next].id, true);
+      selectTab(nextId, true);
     }
   });
 
@@ -1561,18 +1256,14 @@
 
   /* Init */
   buildNav();
+  var rawHash = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
   state.tab = parseHash();
-  if (ITEM_MAP[state.tab] && ITEM_MAP[state.tab].isLight) {
-    state.mat = "white";
+  if (rawHash && rawHash !== state.tab) {
+    setHash(state.tab);
   }
-  if (!location.hash) setHash(state.tab);
   render();
   updateNavFade();
-  if (stageImg.complete) {
-    preloadImages();
-  } else {
-    stageImg.addEventListener("load", preloadImages, { once: true });
-  }
+  preloadImages();
 })();
 </script>
 </body>
