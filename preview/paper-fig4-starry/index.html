@@ -474,6 +474,12 @@
     aspect-ratio: 1866 / 720;
   }
 
+  .stage[data-mode="standalone"][data-variant="v12"] .stage-img,
+  .stage[data-mode="standalone"][data-variant="v13"] .stage-img,
+  .stage[data-mode="standalone"][data-variant="v14"] .stage-img {
+    aspect-ratio: 1896 / 744;
+  }
+
   .stage[data-mode="standalone"][data-mat="dark"][data-edge="rounded"] .stage-img {
     clip-path: inset(0.8% 0.36% round 1.9% / 4.8%);
   }
@@ -930,8 +936,8 @@
       <p>统一展示第 4 页原版白纸上下文（图 4 + 标题 + 正文），点击图片可全屏放大。</p>
     </div>
     <div class="filter-bar" id="allFilters" role="tablist" aria-label="方案分组筛选">
-      <a class="filter-chip active" href="#all" data-all="all" role="tab" aria-selected="true">全部 (12)</a>
-      <a class="filter-chip" href="#all-light" data-all="all-light" role="tab" aria-selected="false">浅色 V6 系 (6)</a>
+      <a class="filter-chip active" href="#all" data-all="all" role="tab" aria-selected="true">全部 (15)</a>
+      <a class="filter-chip" href="#all-light" data-all="all-light" role="tab" aria-selected="false">浅色 V6 系 (9)</a>
       <a class="filter-chip" href="#all-dark" data-all="all-dark" role="tab" aria-selected="false">深色星空系 (6)</a>
     </div>
     <div class="grid" id="allGrid"></div>
@@ -1041,6 +1047,30 @@
       pdf: "assets/v11/fig_firewall.pdf"
     },
     {
+      id: "v12",
+      label: "V12 柔边·羽化无框",
+      desc: "基于 V11 去掉外框线，浅色底晕与星轨弧线平滑羽化融入白纸。",
+      isLight: true,
+      edge: "plain",
+      pdf: "assets/v12/fig_firewall.pdf"
+    },
+    {
+      id: "v13",
+      label: "V13 柔边·极淡微框",
+      desc: "基于 V11 改为极淡虚线柔框配羽化微晕，外边界弱化约 80%。",
+      isLight: true,
+      edge: "plain",
+      pdf: "assets/v13/fig_firewall.pdf"
+    },
+    {
+      id: "v14",
+      label: "V14 柔边·无框星云",
+      desc: "彻底去掉矩形底板，纯白纸上漫散柔和星云光晕与渐隐星轨。",
+      isLight: true,
+      edge: "plain",
+      pdf: "assets/v14/fig_firewall.pdf"
+    },
+    {
       id: "original",
       label: "原版白底",
       desc: "当前论文第 4 页原版白底图 4，作对照基准。",
@@ -1059,7 +1089,7 @@
     "all-light": {
       heading: "浅色 V6 系对比",
       docTitle: "浅色 V6 系对比 · Fig. 4 风格候选",
-      ids: ["v8", "v9", "v10", "v11", "v6", "original"]
+      ids: ["v12", "v13", "v14", "v11", "v8", "v9", "v10", "v6", "original"]
     },
     "all-dark": {
       heading: "深色星空系对比",
