@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fig. 4 · 星空风格候选</title>
+<style>
+  :root {
+    --ground: #F4F5F7;
+    --surface: #FFFFFF;
+    --surface-subtle: #F8F9FB;
+    --ink: #111827;
+    --ink-2: #525B68;
+    --ink-3: #7A8494;
+    --line: rgba(15, 23, 42, 0.09);
+    --line-strong: rgba(15, 23, 42, 0.16);
+    --pill-bg: rgba(15, 23, 42, 0.05);
+    --pill-hover: rgba(15, 23, 42, 0.09);
+    --active-bg: #111827;
+    --active-ink: #FFFFFF;
+    --accent: #0F766E;
+    --compare-bg: #FEF3C7;
+    --compare-border: #F59E0B;
+    --compare-ink: #92400E;
+    --shadow-sheet: 0 8px 30px rgba(15, 23, 42, 0.08);
+    --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.06);
+    --radius-sheet: 12px;
+    --radius-card: 14px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--ground);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  button, a {
+    font: inherit;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Sticky Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(244, 245, 247, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #111827;
+    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1);
+    flex-shrink: 0;
+  }
+
+  .nav-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 4px 2px 2px;
+  }
+
+  .nav-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(244, 245, 247, 0), rgba(244, 245, 247, 0.96));
+    opacity: 1;
+    transition: opacity 0.12s ease;
+  }
+
+  .nav-wrap.at-end::after {
+    opacity: 0;
+  }
+
+  .pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--pill-bg);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 550;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.08s ease, color 0.08s ease;
+  }
+
+  .pill:hover {
+    background: var(--pill-hover);
+    color: var(--ink);
+  }
+
+  .pill.active,
+  .pill.active:hover {
+    background: var(--active-bg);
+    color: var(--active-ink);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+  }
+
+  .pill:focus-visible,
+  .seg-btn:focus-visible,
+  .act-btn:focus-visible,
+  .card-btn:focus-visible,
+  .lb-close:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+
+  /* Main Container */
+  .main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Variant Info Strip */
+  .info-strip {
+    max-width: 1120px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+
+  .info-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    min-width: 0;
+  }
+
+  .v-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .v-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .compare-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--compare-bg);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: var(--compare-ink);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .compare-tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #D97706;
+  }
+
+  /* Control Bar */
+  .controls {
+    max-width: 1120px;
+    margin: 0 auto 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+    max-width: 100%;
+  }
+
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 550;
+    min-height: 32px;
+    padding: 0 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .seg-btn:hover {
+    color: var(--ink);
+  }
+
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  .ctrl-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mat-group {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .mat-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 550;
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .mat-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  }
+
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 23, 42, 0.22);
+    display: inline-block;
+  }
+
+  .swatch-white { background: #FFFFFF; }
+  .swatch-dark { background: #050607; border-color: rgba(15, 23, 42, 0.35); }
+
+  .act-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .act-btn:hover {
+    background: #F9FAFB;
+    border-color: rgba(15, 23, 42, 0.28);
+  }
+
+  .act-btn.comparing {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .act-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Elevated Paper Stage */
+  .stage-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sheet);
+    box-shadow: var(--shadow-sheet);
+    overflow: hidden;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .stage[data-mode="paper"] {
+    max-width: 820px;
+  }
+
+  .stage[data-mode="top"] {
+    max-width: 920px;
+  }
+
+  .stage[data-mode="standalone"] {
+    max-width: 1120px;
+    padding: clamp(12px, 2.8vw, 32px);
+  }
+
+  .stage[data-mode="standalone"][data-mat="dark"] {
+    background: #050607;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  }
+
+  .stage-img-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    position: relative;
+  }
+
+  .stage-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .stage[data-mode="paper"] .stage-img {
+    aspect-ratio: 1654 / 2339;
+  }
+
+  .stage[data-mode="top"] .stage-img {
+    aspect-ratio: 1654 / 1555;
+  }
+
+  .stage[data-mode="standalone"] .stage-img {
+    aspect-ratio: 1878 / 732;
+    object-fit: contain;
+  }
+
+  .stage[data-mode="standalone"][data-variant="original"] .stage-img {
+    aspect-ratio: 1788 / 648;
+  }
+
+  .stage[data-mode="standalone"][data-mat="dark"][data-edge="rounded"] .stage-img {
+    clip-path: inset(0.8% 0.36% round 1.9% / 4.8%);
+  }
+
+  .stage[data-mode="standalone"][data-mat="dark"][data-edge="feathered"] .stage-img {
+    border-radius: 10px;
+  }
+
+  .stage[data-mode="standalone"][data-mat="dark"][data-variant="original"] .stage-img {
+    border-radius: 6px;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.72);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+    backdrop-filter: blur(4px);
+  }
+
+  .stage:hover .zoom-hint {
+    opacity: 1;
+  }
+
+  .stage-foot {
+    max-width: 1120px;
+    margin: 10px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  /* All Comparison Grid (#all) */
+  .all-head {
+    margin: 0 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+
+  .all-head h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .all-head p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: #FFFFFF;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .card-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1654 / 1555;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.25s ease;
+  }
+
+  .card-media:hover img {
+    transform: scale(1.012);
+  }
+
+  .card-body {
+    padding: 14px 16px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 550;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .card-btn:hover {
+    background: var(--surface-subtle);
+    border-color: rgba(15, 23, 42, 0.28);
+  }
+
+  .card-btn.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .card-btn.primary:hover {
+    background: #1F2937;
+  }
+
+  /* Zoom Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(9, 11, 16, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 16px 44px;
+  }
+
+  .lb-close {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    font-size: 22px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .lb-close:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .lb-frame {
+    max-width: 96vw;
+    max-height: calc(100vh - 110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .lb-frame.dark-mat {
+    background: #050607;
+    padding: clamp(8px, 2vw, 20px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .lb-frame.light-mat {
+    background: #FFFFFF;
+    padding: clamp(6px, 1.4vw, 14px);
+  }
+
+  .lb-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 134px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .lb-cap {
+    position: fixed;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Mobile Polish */
+  @media (max-width: 680px) {
+    .topbar-inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 9px 12px 8px;
+    }
+
+    .brand {
+      font-size: 13.5px;
+      padding-left: 2px;
+    }
+
+    .main {
+      padding: 14px 12px 40px;
+    }
+
+    .v-title {
+      font-size: 17.5px;
+    }
+
+    .v-desc {
+      font-size: 13.5px;
+    }
+
+    .controls {
+      gap: 8px;
+    }
+
+    .seg-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      padding: 0 6px;
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .ctrl-right {
+      width: 100%;
+    }
+
+    .act-btn {
+      flex: 1 1 auto;
+      padding: 0 11px;
+      font-size: 12.5px;
+    }
+
+    .stage-foot {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Fig. 4 · 星空风格候选</span>
+    </div>
+    <div class="nav-wrap" id="navWrap">
+      <nav class="nav-pills" id="navPills" aria-label="风格切换"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <!-- Single Variant Review View -->
+  <section id="variantView" aria-live="polite">
+    <div class="info-strip">
+      <div class="info-left">
+        <h1 class="v-title" id="vTitle">V1 纯黑星空</h1>
+        <p class="v-desc" id="vDesc"></p>
+      </div>
+      <span class="compare-tag hidden" id="compareTag">
+        <span class="compare-tag-dot" aria-hidden="true"></span>
+        <span>正在对照：原版白底</span>
+      </span>
+    </div>
+
+    <div class="controls">
+      <div class="seg-group" role="tablist" aria-label="视图模式">
+        <button type="button" class="seg-btn active" data-mode="paper" role="tab" aria-selected="true">整页 A4</button>
+        <button type="button" class="seg-btn" data-mode="top" role="tab" aria-selected="false">图+标题放大</button>
+        <button type="button" class="seg-btn" data-mode="standalone" role="tab" aria-selected="false">单独高清图</button>
+      </div>
+
+      <div class="ctrl-right">
+        <div class="mat-group hidden" id="matGroup" role="group" aria-label="底色切换">
+          <button type="button" class="mat-btn active" data-mat="white"><span class="swatch swatch-white" aria-hidden="true"></span>白底</button>
+          <button type="button" class="mat-btn" data-mat="dark"><span class="swatch swatch-dark" aria-hidden="true"></span>黑底</button>
+        </div>
+
+        <button type="button" class="act-btn" id="compareBtn" aria-pressed="false">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+            <path d="M11 4h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/>
+            <path d="M8 2v12"/>
+          </svg>
+          <span id="compareLabel">对比原版</span>
+        </button>
+
+        <a class="act-btn" id="pdfLink" href="assets/v1/fig_firewall.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2.5v7.5"/>
+            <path d="M5 7.5 8 10.5 11 7.5"/>
+            <path d="M2.5 12.5h11"/>
+          </svg>
+          <span>下载 PDF</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage" data-mode="paper" data-mat="white" data-variant="v1" data-edge="rounded">
+        <button type="button" class="stage-img-btn" id="stageBtn" aria-label="点击放大查看图片">
+          <img class="stage-img" id="stageImg" src="assets/v1/page4-paper.png" alt="V1 纯黑星空 — 整页 A4" decoding="sync">
+          <span class="zoom-hint" aria-hidden="true">点击放大</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stage-foot">
+      <span id="stageMeta">点击图片可全屏放大</span>
+      <span>支持键盘 ← / → 切换候选</span>
+    </div>
+  </section>
+
+  <!-- All Comparison Grid View -->
+  <section id="allView" class="hidden" aria-label="全部候选对比">
+    <div class="all-head">
+      <h1>全部方案一览</h1>
+      <p>统一展示第 4 页原版白纸上下文（图 4 + 标题 + 正文），点击图片可全屏放大。</p>
+    </div>
+    <div class="grid" id="allGrid"></div>
+  </section>
+</main>
+
+<!-- Fullscreen Zoom Lightbox -->
+<div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <button type="button" class="lb-close" id="lbClose" aria-label="关闭放大预览">&times;</button>
+  <div class="lb-frame" id="lbFrame">
+    <img class="lb-img" id="lbImg" src="" alt="">
+  </div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ITEMS = [
+    {
+      id: "v1",
+      label: "V1 纯黑星空",
+      desc: "纯黑夜空配清晰星点，保留原图五色语义与衬线体。",
+      edge: "rounded",
+      pdf: "assets/v1/fig_firewall.pdf"
+    },
+    {
+      id: "v2",
+      label: "V2 主页同款",
+      desc: "对齐项目主页黑曜绿极简配色、暗底微星图与无衬线体。",
+      edge: "rounded",
+      pdf: "assets/v2/fig_firewall.pdf"
+    },
+    {
+      id: "v3",
+      label: "V3 星轨羽化",
+      desc: "呼应首页羽化柔边，配发光星轨连线与角色星芒光环。",
+      edge: "feathered",
+      pdf: "assets/v3/fig_firewall.pdf"
+    },
+    {
+      id: "v4",
+      label: "V4 深蓝天文",
+      desc: "深蓝天文星图夜空配磨砂卡片，在白纸上更温润耐看。",
+      edge: "rounded",
+      pdf: "assets/v4/fig_firewall.pdf"
+    },
+    {
+      id: "v5",
+      label: "V5 极简羽化",
+      desc: "极简轻细线框加羽化柔边，双栏论文阅读负担最小。",
+      edge: "feathered",
+      pdf: "assets/v5/fig_firewall.pdf"
+    },
+    {
+      id: "original",
+      label: "原版白底",
+      desc: "当前论文第 4 页原版白底图 4，作对照基准。",
+      edge: "plain",
+      pdf: null
+    }
+  ];
+
+  var TABS = ITEMS.map(function (it) {
+    return { id: it.id, label: it.label };
+  }).concat([{ id: "all", label: "全部对比" }]);
+
+  var MODE_FILES = {
+    paper: "page4-paper.png",
+    top: "page4-top.png",
+    standalone: "fig4-standalone.png"
+  };
+
+  var MODE_LABELS = {
+    paper: "整页 A4",
+    top: "图+标题放大",
+    standalone: "单独高清图"
+  };
+
+  var ITEM_MAP = {};
+  ITEMS.forEach(function (it) { ITEM_MAP[it.id] = it; });
+
+  var state = {
+    tab: "v1",
+    mode: "paper",
+    mat: "white",
+    comparing: false,
+    lbOpen: false,
+    lbSrc: "",
+    lbCaption: ""
+  };
+
+  var navWrap = document.getElementById("navWrap");
+  var navPills = document.getElementById("navPills");
+  var variantView = document.getElementById("variantView");
+  var allView = document.getElementById("allView");
+  var allGrid = document.getElementById("allGrid");
+  var vTitle = document.getElementById("vTitle");
+  var vDesc = document.getElementById("vDesc");
+  var compareTag = document.getElementById("compareTag");
+  var matGroup = document.getElementById("matGroup");
+  var compareBtn = document.getElementById("compareBtn");
+  var compareLabel = document.getElementById("compareLabel");
+  var pdfLink = document.getElementById("pdfLink");
+  var stage = document.getElementById("stage");
+  var stageBtn = document.getElementById("stageBtn");
+  var stageImg = document.getElementById("stageImg");
+  var stageMeta = document.getElementById("stageMeta");
+  var lightbox = document.getElementById("lightbox");
+  var lbFrame = document.getElementById("lbFrame");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbClose = document.getElementById("lbClose");
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn[data-mode]"));
+  var matBtns = Array.prototype.slice.call(document.querySelectorAll(".mat-btn[data-mat]"));
+  var lastFocused = null;
+  var allBuilt = false;
+  var imgCache = {};
+  var swapSeq = 0;
+
+  function updateNavFade() {
+    var atEnd = navPills.scrollLeft + navPills.clientWidth >= navPills.scrollWidth - 6;
+    navWrap.classList.toggle("at-end", atEnd);
+  }
+
+  function swapStageImage(nextSrc, altText) {
+    stageImg.alt = altText;
+    if (stageImg.getAttribute("src") === nextSrc) return;
+    var cached = imgCache[nextSrc];
+    if (cached && cached.complete && cached.naturalWidth > 0) {
+      stageImg.src = nextSrc;
+      return;
+    }
+    var seq = ++swapSeq;
+    var loader = cached || new Image();
+    imgCache[nextSrc] = loader;
+    function commit() {
+      if (seq !== swapSeq) return;
+      stageImg.src = nextSrc;
+    }
+    if (loader.complete && loader.naturalWidth > 0) {
+      commit();
+      return;
+    }
+    loader.onload = commit;
+    loader.onerror = commit;
+    if (!loader.src) loader.src = nextSrc;
+  }
+
+  function imgPath(id, mode) {
+    return "assets/" + id + "/" + MODE_FILES[mode];
+  }
+
+  function parseHash() {
+    var h = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
+    for (var i = 0; i < TABS.length; i++) {
+      if (TABS[i].id === h) return h;
+    }
+    return "v1";
+  }
+
+  function setHash(tabId) {
+    if (location.hash !== "#" + tabId) {
+      try {
+        history.replaceState(null, "", "#" + tabId);
+      } catch (e) {
+        location.hash = "#" + tabId;
+      }
+    }
+  }
+
+  function buildNav() {
+    var frag = document.createDocumentFragment();
+    TABS.forEach(function (t) {
+      var a = document.createElement("a");
+      a.className = "pill";
+      a.href = "#" + t.id;
+      a.dataset.tab = t.id;
+      a.textContent = t.label;
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        selectTab(t.id, true);
+      });
+      frag.appendChild(a);
+    });
+    navPills.appendChild(frag);
+  }
+
+  function buildAllGrid() {
+    if (allBuilt) return;
+    allBuilt = true;
+    var frag = document.createDocumentFragment();
+    ITEMS.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "card";
+
+      var mediaBtn = document.createElement("button");
+      mediaBtn.type = "button";
+      mediaBtn.className = "card-media";
+      mediaBtn.setAttribute("aria-label", "放大查看 " + item.label);
+      var img = document.createElement("img");
+      img.src = imgPath(item.id, "top");
+      img.alt = item.label + " — 图+标题预览";
+      img.loading = "lazy";
+      img.decoding = "async";
+      mediaBtn.appendChild(img);
+      mediaBtn.addEventListener("click", function () {
+        openLightbox(imgPath(item.id, "top"), item.label + " · 图+标题放大", "light");
+      });
+
+      var body = document.createElement("div");
+      body.className = "card-body";
+
+      var top = document.createElement("div");
+      top.className = "card-top";
+      var h2 = document.createElement("h2");
+      h2.className = "card-title";
+      h2.textContent = item.label;
+      var p = document.createElement("p");
+      p.className = "card-desc";
+      p.textContent = item.desc;
+      top.appendChild(h2);
+      top.appendChild(p);
+
+      var actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      var btnPage = document.createElement("button");
+      btnPage.type = "button";
+      btnPage.className = "card-btn primary";
+      btnPage.textContent = "看整页";
+      btnPage.addEventListener("click", function () {
+        state.mode = "paper";
+        selectTab(item.id, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      var btnHi = document.createElement("button");
+      btnHi.type = "button";
+      btnHi.className = "card-btn";
+      btnHi.textContent = "高清图";
+      btnHi.addEventListener("click", function () {
+        state.mode = "standalone";
+        selectTab(item.id, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      actions.appendChild(btnPage);
+      actions.appendChild(btnHi);
+
+      if (item.pdf) {
+        var aPdf = document.createElement("a");
+        aPdf.className = "card-btn";
+        aPdf.href = item.pdf;
+        aPdf.target = "_blank";
+        aPdf.rel = "noopener";
+        aPdf.textContent = "PDF";
+        actions.appendChild(aPdf);
+      }
+
+      body.appendChild(top);
+      body.appendChild(actions);
+      card.appendChild(mediaBtn);
+      card.appendChild(body);
+      frag.appendChild(card);
+    });
+    allGrid.appendChild(frag);
+  }
+
+  function render() {
+    var pills = navPills.querySelectorAll(".pill");
+    for (var i = 0; i < pills.length; i++) {
+      var isAct = pills[i].dataset.tab === state.tab;
+      pills[i].classList.toggle("active", isAct);
+      if (isAct) {
+        pills[i].setAttribute("aria-current", "page");
+        if (typeof pills[i].scrollIntoView === "function") {
+          pills[i].scrollIntoView({ inline: "nearest", block: "nearest" });
+        }
+      } else {
+        pills[i].removeAttribute("aria-current");
+      }
+    }
+
+    if (state.tab === "all") {
+      buildAllGrid();
+      variantView.classList.add("hidden");
+      allView.classList.remove("hidden");
+      document.title = "全部对比 · Fig. 4 星空风格候选";
+      requestAnimationFrame(updateNavFade);
+      return;
+    }
+
+    allView.classList.add("hidden");
+    variantView.classList.remove("hidden");
+
+    var item = ITEM_MAP[state.tab] || ITEMS[0];
+    var isBaseline = item.id === "original";
+    if (isBaseline) state.comparing = false;
+
+    var shownId = state.comparing ? "original" : item.id;
+    var shownItem = ITEM_MAP[shownId];
+
+    vTitle.textContent = item.label;
+    vDesc.textContent = item.desc;
+    document.title = item.label + " · Fig. 4 星空风格候选";
+
+    compareTag.classList.toggle("hidden", !state.comparing);
+    compareBtn.classList.toggle("hidden", isBaseline);
+    compareBtn.classList.toggle("comparing", state.comparing);
+    compareBtn.setAttribute("aria-pressed", state.comparing ? "true" : "false");
+    compareLabel.textContent = state.comparing ? "返回 " + item.id.toUpperCase() : "对比原版";
+
+    if (item.pdf) {
+      pdfLink.classList.remove("hidden");
+      pdfLink.href = item.pdf;
+    } else {
+      pdfLink.classList.add("hidden");
+    }
+
+    matGroup.classList.toggle("hidden", state.mode !== "standalone");
+
+    modeBtns.forEach(function (btn) {
+      var act = btn.dataset.mode === state.mode;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-selected", act ? "true" : "false");
+    });
+
+    matBtns.forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.mat === state.mat);
+    });
+
+    var activeMat = state.mode === "standalone" ? state.mat : "white";
+    stage.dataset.mode = state.mode;
+    stage.dataset.mat = activeMat;
+    stage.dataset.variant = shownId;
+    stage.dataset.edge = shownItem.edge;
+
+    var nextSrc = imgPath(shownId, state.mode);
+    swapStageImage(nextSrc, shownItem.label + " — " + MODE_LABELS[state.mode]);
+    stageMeta.textContent = shownItem.label + " · " + MODE_LABELS[state.mode] + "（点击图片放大）";
+    requestAnimationFrame(updateNavFade);
+  }
+
+  function selectTab(tabId, updateUrl) {
+    state.tab = tabId;
+    state.comparing = false;
+    if (updateUrl) setHash(tabId);
+    render();
+  }
+
+  function openLightbox(src, caption, matKind) {
+    lastFocused = document.activeElement;
+    state.lbOpen = true;
+    state.lbSrc = src;
+    state.lbCaption = caption;
+    lbImg.src = src;
+    lbImg.alt = caption;
+    lbCap.textContent = caption;
+    lbFrame.classList.remove("dark-mat", "light-mat");
+    if (matKind === "dark") lbFrame.classList.add("dark-mat");
+    else if (matKind === "light") lbFrame.classList.add("light-mat");
+    lightbox.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+    lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!state.lbOpen) return;
+    state.lbOpen = false;
+    lightbox.classList.add("hidden");
+    document.body.classList.remove("modal-open");
+    if (lastFocused && typeof lastFocused.focus === "function") {
+      lastFocused.focus();
+    }
+  }
+
+  function preloadImages() {
+    var order = ["paper", "top", "standalone"];
+    var urls = [];
+    order.forEach(function (m) {
+      ITEMS.forEach(function (it) {
+        urls.push(imgPath(it.id, m));
+      });
+    });
+    var idx = 0;
+    function step() {
+      if (idx >= urls.length) return;
+      var batch = 3;
+      for (var k = 0; k < batch && idx < urls.length; k++, idx++) {
+        var u = urls[idx];
+        if (!imgCache[u]) {
+          var im = new Image();
+          im.decoding = "async";
+          im.src = u;
+          imgCache[u] = im;
+        }
+      }
+      if (idx < urls.length) {
+        setTimeout(step, 180);
+      }
+    }
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(step, { timeout: 1200 });
+    } else {
+      setTimeout(step, 300);
+    }
+  }
+
+  /* Bind Events */
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.mode = btn.dataset.mode;
+      render();
+    });
+  });
+
+  matBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.mat = btn.dataset.mat;
+      render();
+    });
+  });
+
+  compareBtn.addEventListener("click", function () {
+    if (state.tab === "original" || state.tab === "all") return;
+    state.comparing = !state.comparing;
+    render();
+  });
+
+  stageBtn.addEventListener("click", function () {
+    var shownId = state.comparing ? "original" : state.tab;
+    var shownItem = ITEM_MAP[shownId] || ITEMS[0];
+    var matKind = state.mode === "standalone" && state.mat === "dark" ? "dark" : "light";
+    openLightbox(imgPath(shownId, state.mode), shownItem.label + " · " + MODE_LABELS[state.mode], matKind);
+  });
+
+  lbClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function (ev) {
+    if (ev.target === lightbox) closeLightbox();
+  });
+
+  window.addEventListener("hashchange", function () {
+    state.tab = parseHash();
+    state.comparing = false;
+    render();
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (state.lbOpen) {
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeLightbox();
+      }
+      return;
+    }
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var tag = (ev.target && ev.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+      var cur = 0;
+      for (var i = 0; i < TABS.length; i++) {
+        if (TABS[i].id === state.tab) { cur = i; break; }
+      }
+      var next = ev.key === "ArrowRight"
+        ? (cur + 1) % TABS.length
+        : (cur - 1 + TABS.length) % TABS.length;
+      ev.preventDefault();
+      selectTab(TABS[next].id, true);
+    }
+  });
+
+  navPills.addEventListener("scroll", updateNavFade, { passive: true });
+  window.addEventListener("resize", updateNavFade, { passive: true });
+
+  /* Init */
+  buildNav();
+  state.tab = parseHash();
+  if (!location.hash) setHash(state.tab);
+  render();
+  updateNavFade();
+  if (stageImg.complete) {
+    preloadImages();
+  } else {
+    stageImg.addEventListener("load", preloadImages, { once: true });
+  }
+})();
+</script>
+</body>
+</html>
