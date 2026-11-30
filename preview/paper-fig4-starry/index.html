@@ -122,17 +122,31 @@
     display: none;
   }
 
+  .nav-wrap::before,
   .nav-wrap::after {
     content: "";
     position: absolute;
     top: 0;
-    right: 0;
     bottom: 0;
     width: 24px;
     pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+
+  .nav-wrap::before {
+    left: 0;
+    background: linear-gradient(to left, rgba(244, 245, 247, 0), rgba(244, 245, 247, 0.96));
+    opacity: 0;
+  }
+
+  .nav-wrap.has-left::before {
+    opacity: 1;
+  }
+
+  .nav-wrap::after {
+    right: 0;
     background: linear-gradient(to right, rgba(244, 245, 247, 0), rgba(244, 245, 247, 0.96));
     opacity: 1;
-    transition: opacity 0.12s ease;
   }
 
   .nav-wrap.at-end::after {
@@ -449,8 +463,15 @@
     aspect-ratio: 1788 / 648;
   }
 
-  .stage[data-mode="standalone"][data-variant="v6"] .stage-img {
+  .stage[data-mode="standalone"][data-variant="v6"] .stage-img,
+  .stage[data-mode="standalone"][data-variant="v8"] .stage-img,
+  .stage[data-mode="standalone"][data-variant="v9"] .stage-img,
+  .stage[data-mode="standalone"][data-variant="v10"] .stage-img {
     aspect-ratio: 1812 / 672;
+  }
+
+  .stage[data-mode="standalone"][data-variant="v11"] .stage-img {
+    aspect-ratio: 1866 / 720;
   }
 
   .stage[data-mode="standalone"][data-mat="dark"][data-edge="rounded"] .stage-img {
@@ -461,8 +482,7 @@
     border-radius: 10px;
   }
 
-  .stage[data-mode="standalone"][data-mat="dark"][data-variant="original"] .stage-img,
-  .stage[data-mode="standalone"][data-mat="dark"][data-variant="v6"] .stage-img {
+  .stage[data-mode="standalone"][data-mat="dark"][data-light="true"] .stage-img {
     border-radius: 6px;
   }
 
@@ -502,7 +522,7 @@
 
   /* All Comparison Grid (#all) */
   .all-head {
-    margin: 0 0 16px;
+    margin: 0 0 12px;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -521,6 +541,50 @@
     margin: 0;
     font-size: 13.5px;
     color: var(--ink-2);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 550;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease;
+  }
+
+  .filter-chip:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  .filter-chip.active,
+  .filter-chip.active:hover {
+    background: var(--active-bg);
+    border-color: var(--active-bg);
+    color: var(--active-ink);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+  }
+
+  .filter-chip:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
   }
 
   .grid {
@@ -862,8 +926,13 @@
   <!-- All Comparison Grid View -->
   <section id="allView" class="hidden" aria-label="全部候选对比">
     <div class="all-head">
-      <h1>全部方案一览</h1>
+      <h1 id="allTitle">全部方案一览</h1>
       <p>统一展示第 4 页原版白纸上下文（图 4 + 标题 + 正文），点击图片可全屏放大。</p>
+    </div>
+    <div class="filter-bar" id="allFilters" role="tablist" aria-label="方案分组筛选">
+      <a class="filter-chip active" href="#all" data-all="all" role="tab" aria-selected="true">全部 (12)</a>
+      <a class="filter-chip" href="#all-light" data-all="all-light" role="tab" aria-selected="false">浅色 V6 系 (6)</a>
+      <a class="filter-chip" href="#all-dark" data-all="all-dark" role="tab" aria-selected="false">深色星空系 (6)</a>
     </div>
     <div class="grid" id="allGrid"></div>
   </section>
@@ -887,7 +956,7 @@
       id: "v1",
       label: "V1 纯黑星空",
       desc: "纯黑夜空配清晰星点，保留原图五色语义与衬线体。",
-      theme: "dark",
+      isLight: false,
       edge: "rounded",
       pdf: "assets/v1/fig_firewall.pdf"
     },
@@ -895,7 +964,7 @@
       id: "v2",
       label: "V2 主页同款",
       desc: "对齐项目主页黑曜绿极简配色、暗底微星图与无衬线体。",
-      theme: "dark",
+      isLight: false,
       edge: "rounded",
       pdf: "assets/v2/fig_firewall.pdf"
     },
@@ -903,7 +972,7 @@
       id: "v3",
       label: "V3 星轨羽化",
       desc: "呼应首页羽化柔边，配发光星轨连线与角色星芒光环。",
-      theme: "dark",
+      isLight: false,
       edge: "feathered",
       pdf: "assets/v3/fig_firewall.pdf"
     },
@@ -911,7 +980,7 @@
       id: "v4",
       label: "V4 深蓝天文",
       desc: "深蓝天文星图夜空配磨砂卡片，在白纸上更温润耐看。",
-      theme: "dark",
+      isLight: false,
       edge: "rounded",
       pdf: "assets/v4/fig_firewall.pdf"
     },
@@ -919,7 +988,7 @@
       id: "v5",
       label: "V5 极简羽化",
       desc: "极简轻细线框加羽化柔边，双栏论文阅读负担最小。",
-      theme: "dark",
+      isLight: false,
       edge: "feathered",
       pdf: "assets/v5/fig_firewall.pdf"
     },
@@ -927,7 +996,7 @@
       id: "v6",
       label: "V6 规范浅色",
       desc: "严格按设计规范浅色 12 级色阶与三款字体（Source Serif 4 / DM Sans / Geist Mono）绘制。",
-      theme: "light",
+      isLight: true,
       edge: "plain",
       pdf: "assets/v6/fig_firewall.pdf"
     },
@@ -935,19 +1004,69 @@
       id: "v7",
       label: "V7 规范深色",
       desc: "严格按设计规范深色 12 级色阶与三款字体绘制，配克制黑曜星空背景。",
-      theme: "dark",
+      isLight: false,
       edge: "rounded",
       pdf: "assets/v7/fig_firewall.pdf"
+    },
+    {
+      id: "v8",
+      label: "V8 浅色·原字无星",
+      desc: "V6 规范浅色配色 + 论文原版衬线体，无星星装饰（纯净基准版）。",
+      isLight: true,
+      edge: "plain",
+      pdf: "assets/v8/fig_firewall.pdf"
+    },
+    {
+      id: "v9",
+      label: "V9 浅色·极简星芒",
+      desc: "V6 浅色 + 原版衬线体，空白角落点缀稀疏四角星芒与微星点。",
+      isLight: true,
+      edge: "plain",
+      pdf: "assets/v9/fig_firewall.pdf"
+    },
+    {
+      id: "v10",
+      label: "V10 浅色·淡星图",
+      desc: "V6 浅色 + 原版衬线体，背景融入极淡星图连线呼应图 1 风格。",
+      isLight: true,
+      edge: "plain",
+      pdf: "assets/v10/fig_firewall.pdf"
+    },
+    {
+      id: "v11",
+      label: "V11 浅色·星轨微晕",
+      desc: "V6 浅色 + 原版衬线体，浅色天文图框配柔和微晕、细星轨弧与星点。",
+      isLight: true,
+      edge: "plain",
+      pdf: "assets/v11/fig_firewall.pdf"
     },
     {
       id: "original",
       label: "原版白底",
       desc: "当前论文第 4 页原版白底图 4，作对照基准。",
-      theme: "light",
+      isLight: true,
       edge: "plain",
       pdf: null
     }
   ];
+
+  var ALL_GROUPS = {
+    "all": {
+      heading: "全部方案一览",
+      docTitle: "全部对比 · Fig. 4 风格候选",
+      ids: ITEMS.map(function (it) { return it.id; })
+    },
+    "all-light": {
+      heading: "浅色 V6 系对比",
+      docTitle: "浅色 V6 系对比 · Fig. 4 风格候选",
+      ids: ["v8", "v9", "v10", "v11", "v6", "original"]
+    },
+    "all-dark": {
+      heading: "深色星空系对比",
+      docTitle: "深色星空系对比 · Fig. 4 风格候选",
+      ids: ["v1", "v2", "v3", "v4", "v5", "v7"]
+    }
+  };
 
   var TABS = ITEMS.map(function (it) {
     return { id: it.id, label: it.label };
@@ -982,7 +1101,9 @@
   var navPills = document.getElementById("navPills");
   var variantView = document.getElementById("variantView");
   var allView = document.getElementById("allView");
+  var allTitle = document.getElementById("allTitle");
   var allGrid = document.getElementById("allGrid");
+  var filterChips = Array.prototype.slice.call(document.querySelectorAll(".filter-chip[data-all]"));
   var vTitle = document.getElementById("vTitle");
   var vDesc = document.getElementById("vDesc");
   var compareTag = document.getElementById("compareTag");
@@ -1002,12 +1123,14 @@
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn[data-mode]"));
   var matBtns = Array.prototype.slice.call(document.querySelectorAll(".mat-btn[data-mat]"));
   var lastFocused = null;
-  var allBuilt = false;
+  var renderedAllGroup = null;
   var imgCache = {};
   var swapSeq = 0;
 
   function updateNavFade() {
+    var hasLeft = navPills.scrollLeft > 4;
     var atEnd = navPills.scrollLeft + navPills.clientWidth >= navPills.scrollWidth - 6;
+    navWrap.classList.toggle("has-left", hasLeft);
     navWrap.classList.toggle("at-end", atEnd);
   }
 
@@ -1051,8 +1174,13 @@
     return "assets/" + id + "/" + MODE_FILES[mode];
   }
 
+  function isAllTab(tabId) {
+    return Object.prototype.hasOwnProperty.call(ALL_GROUPS, tabId);
+  }
+
   function parseHash() {
     var h = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
+    if (isAllTab(h)) return h;
     for (var i = 0; i < TABS.length; i++) {
       if (TABS[i].id === h) return h;
     }
@@ -1086,13 +1214,18 @@
     navPills.appendChild(frag);
   }
 
-  function buildAllGrid() {
-    if (allBuilt) return;
-    allBuilt = true;
+  function renderAllGrid(groupId) {
+    var grp = ALL_GROUPS[groupId] || ALL_GROUPS.all;
+    if (renderedAllGroup === groupId) return;
+    renderedAllGroup = groupId;
+    allGrid.innerHTML = "";
     var frag = document.createDocumentFragment();
-    ITEMS.forEach(function (item) {
+    grp.ids.forEach(function (id) {
+      var item = ITEM_MAP[id];
+      if (!item) return;
       var card = document.createElement("article");
       card.className = "card";
+      card.dataset.card = item.id;
 
       var mediaBtn = document.createElement("button");
       mediaBtn.type = "button";
@@ -1168,10 +1301,11 @@
   }
 
   function render() {
+    var navTarget = isAllTab(state.tab) ? "all" : state.tab;
     var pills = navPills.querySelectorAll(".pill");
     var activePill = null;
     for (var i = 0; i < pills.length; i++) {
-      var isAct = pills[i].dataset.tab === state.tab;
+      var isAct = pills[i].dataset.tab === navTarget;
       pills[i].classList.toggle("active", isAct);
       if (isAct) {
         pills[i].setAttribute("aria-current", "page");
@@ -1182,11 +1316,18 @@
     }
     centerActivePill(activePill);
 
-    if (state.tab === "all") {
-      buildAllGrid();
+    if (isAllTab(state.tab)) {
+      var grp = ALL_GROUPS[state.tab];
+      renderAllGrid(state.tab);
+      allTitle.textContent = grp.heading;
+      filterChips.forEach(function (ch) {
+        var on = ch.dataset.all === state.tab;
+        ch.classList.toggle("active", on);
+        ch.setAttribute("aria-selected", on ? "true" : "false");
+      });
       variantView.classList.add("hidden");
       allView.classList.remove("hidden");
-      document.title = "全部对比 · Fig. 4 风格候选";
+      document.title = grp.docTitle;
       requestAnimationFrame(function () { centerActivePill(activePill); });
       return;
     }
@@ -1235,6 +1376,7 @@
     stage.dataset.mat = activeMat;
     stage.dataset.variant = shownId;
     stage.dataset.edge = shownItem.edge;
+    stage.dataset.light = shownItem.isLight ? "true" : "false";
 
     var nextSrc = imgPath(shownId, state.mode);
     swapStageImage(nextSrc, shownItem.label + " — " + MODE_LABELS[state.mode]);
@@ -1245,7 +1387,7 @@
   function selectTab(tabId, updateUrl) {
     state.tab = tabId;
     state.comparing = false;
-    if (ITEM_MAP[tabId] && ITEM_MAP[tabId].theme === "light") {
+    if (ITEM_MAP[tabId] && ITEM_MAP[tabId].isLight) {
       state.mat = "white";
     }
     if (updateUrl) setHash(tabId);
@@ -1325,8 +1467,15 @@
     });
   });
 
+  filterChips.forEach(function (ch) {
+    ch.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      selectTab(ch.dataset.all, true);
+    });
+  });
+
   compareBtn.addEventListener("click", function () {
-    if (state.tab === "original" || state.tab === "all") return;
+    if (state.tab === "original" || isAllTab(state.tab)) return;
     state.comparing = !state.comparing;
     render();
   });
@@ -1346,7 +1495,7 @@
   window.addEventListener("hashchange", function () {
     state.tab = parseHash();
     state.comparing = false;
-    if (ITEM_MAP[state.tab] && ITEM_MAP[state.tab].theme === "light") {
+    if (ITEM_MAP[state.tab] && ITEM_MAP[state.tab].isLight) {
       state.mat = "white";
     }
     render();
@@ -1364,9 +1513,10 @@
     var tag = (ev.target && ev.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+      var curTab = isAllTab(state.tab) ? "all" : state.tab;
       var cur = 0;
       for (var i = 0; i < TABS.length; i++) {
-        if (TABS[i].id === state.tab) { cur = i; break; }
+        if (TABS[i].id === curTab) { cur = i; break; }
       }
       var next = ev.key === "ArrowRight"
         ? (cur + 1) % TABS.length
@@ -1382,6 +1532,9 @@
   /* Init */
   buildNav();
   state.tab = parseHash();
+  if (ITEM_MAP[state.tab] && ITEM_MAP[state.tab].isLight) {
+    state.mat = "white";
+  }
   if (!location.hash) setHash(state.tab);
   render();
   updateNavFade();
