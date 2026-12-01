@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>nanolize 摘要与开篇评论核对（#1–#7）</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{
+  background:#F6F8FA;
+  color:#1D2022;
+  font:14.5px/1.56 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+body{
+  margin:0;
+  padding-bottom:calc(82px + env(safe-area-inset-bottom,0px));
+  overflow-x:clip;
+}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+code{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.87em;
+  background:#F2F5F8;
+  padding:1px 5px;
+  border-radius:4px;
+  border:1px solid #E2E7EE;
+  overflow-wrap:anywhere;
+}
+.w{max-width:820px;margin:0 auto;padding:0 14px}
+header{
+  background:#FFF;
+  border-bottom:1px solid #DFE4EA;
+  border-top:3.5px solid #76B900;
+  padding:16px 0 14px;
+}
+h1,.serif{font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif}
+h1{margin:0 0 5px;font-size:clamp(1.2rem,2.9vw,1.46rem);font-weight:700;line-height:1.28}
+.sub{margin:0;font-size:13.2px;color:#4A5158;line-height:1.5}
+main{padding-top:14px;display:flex;flex-direction:column;gap:12px}
+
+.hero-preview{
+  background:#FFF;
+  border:1px solid #CFE3B2;
+  border-radius:12px;
+  padding:14px 16px;
+  box-shadow:0 1px 3px rgba(29,32,34,.03);
+}
+.hp-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:8px;
+}
+.hp-title{margin:0;font-size:14.5px;font-weight:700;color:#2C440F;display:flex;align-items:center;gap:7px}
+.badge-ok{
+  font-size:11.5px;
+  font-weight:600;
+  color:#2C440F;
+  background:#EDF8DF;
+  border:1px solid #BFE38E;
+  border-radius:99px;
+  padding:2px 9px;
+}
+.view-tabs{display:inline-flex;background:#F2F5F8;border-radius:8px;padding:2px;border:1px solid #E1E6EC}
+.vt{
+  border:none;background:transparent;padding:4px 10px;border-radius:6px;
+  font-size:12px;font-weight:600;color:#555D66;cursor:pointer;
+}
+.vt.on{background:#FFF;color:#1D2022;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.abs-box{
+  margin-top:6px;
+  padding:11px 13px;
+  background:#FBFDF9;
+  border:1px solid #DCEBC7;
+  border-radius:8px;
+  font-size:13.4px;
+  line-height:1.62;
+  color:#1D2022;
+}
+.abs-box + .abs-box{margin-top:8px}
+.abs-label{
+  display:block;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  font-size:11.5px;
+  font-weight:700;
+  color:#4B7800;
+  margin-bottom:4px;
+  letter-spacing:.01em;
+}
+.hl{
+  background:#E5F6CE;
+  border-bottom:1.5px solid #76B900;
+  padding:0 2px;
+  border-radius:3px;
+}
+.del{
+  background:#FFEAEA;
+  color:#8A1F2D;
+  text-decoration:line-through;
+  padding:0 2px;
+  border-radius:3px;
+}
+.meta-note{margin:7px 0 0;font-size:12px;color:#5C646D}
+
+.cd{
+  background:#FFF;
+  border:1px solid #DFE4EA;
+  border-radius:12px;
+  padding:14px 16px;
+  box-shadow:0 1px 2px rgba(29,32,34,.025);
+}
+.cd.done-card{border-color:#C7E49E;background:#FCFDFB}
+.ch{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.ct{margin:0;font-size:15.2px;font-weight:700;color:#1D2022}
+.tag{
+  font-size:11.5px;font-weight:600;color:#484E54;
+  background:#F2F5F8;border:1px solid #DFE4EA;
+  border-radius:99px;padding:1px 8px;line-height:1.45;
+}
+.tag.green{color:#2C440F;background:#EAF7D8;border-color:#B7DF82}
+.tag.amber{color:#6E4B00;background:#FFF6D8;border-color:#F0D678}
+
+.grid4{display:flex;flex-direction:column;gap:8px}
+.blk{
+  padding:9px 11px;
+  border-radius:8px;
+  font-size:13.2px;
+  line-height:1.56;
+  border:1px solid #EAECEF;
+}
+.blk-lbl{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11.5px;font-weight:700;margin-bottom:3px;
+}
+.b-orig{background:#F9FAFB;border-left:3px solid #9AA2AC}
+.b-orig .blk-lbl{color:#525A63}
+.b-th{background:#FFFBF0;border-color:#F5E6B8;border-left:3px solid #D9A300}
+.b-th .blk-lbl{color:#7A5800}
+.b-our{background:#F4F8FF;border-color:#D6E6FF;border-left:3px solid #1E70EB}
+.b-our .blk-lbl{color:#124EA8}
+.b-prop{background:#F5FBEF;border-color:#CFE8B4;border-left:3px solid #76B900}
+.b-prop .blk-lbl{color:#365900}
+.en-qt{font-family:Georgia,"Times New Roman",serif;font-size:13.3px;line-height:1.55;color:#1D2022}
+.blk p{margin:0}
+.blk p + p{margin-top:5px}
+.blk ul{margin:4px 0 0;padding-left:18px}
+.blk li + li{margin-top:3px}
+
+.decide-row{
+  margin-top:11px;
+  padding-top:10px;
+  border-top:1px dashed #E2E7EE;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.ps{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pl{
+  position:relative;
+  display:inline-block;
+  padding:5.5px 12px 5.5px 28px;
+  border-radius:99px;
+  border:1px solid #D8DFE6;
+  background:#FFF;
+  font-size:12.6px;
+  font-weight:500;
+  color:#484E54;
+  cursor:pointer;
+  text-align:left;
+  line-height:1.38;
+}
+.pl:hover{border-color:#AAB4C0}
+.pl::before{
+  content:"";position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:12px;height:12px;border-radius:50%;border:1.5px solid #AEB6BF;background:#FFF;
+}
+.pl.on{border-color:#76B900;background:#F3FAE9;color:#2E4D00;font-weight:600}
+.pl.on::before{border-color:#76B900;box-shadow:inset 0 0 0 3px #76B900}
+
+.note-in{
+  width:100%;
+  padding:6px 10px;
+  border:1px solid #E2E7EE;
+  border-radius:7px;
+  font-size:12.5px;
+  background:#FAFBFD;
+  color:#1D2022;
+}
+.note-in:focus{outline:none;border-color:#76B900;background:#FFF}
+
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid #DFE4EA;
+  padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px));
+}
+.bi{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bn{font-size:12.5px;color:#484E54;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bb{display:flex;gap:8px;flex-shrink:0}
+.btn{
+  border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;
+  cursor:pointer;border:1px solid #DFE4EA;background:#FFF;white-space:nowrap;
+}
+.bg{background:#76B900;border-color:#76B900;color:#FFF}
+.ts{
+  position:fixed;left:50%;bottom:68px;transform:translateX(-50%) translateY(8px);
+  background:#1D2022;color:#FFF;padding:7px 16px;border-radius:99px;
+  font-size:12.5px;opacity:0;pointer-events:none;transition:.16s;z-index:50;white-space:nowrap;
+}
+.ts.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <h1><i>nanolize</i> 摘要与开篇评论逐条核对（#1–#7）</h1>
+    <p class="sub">汇总了天和在 Overleaf 摘要与引言开篇留下的 7 条批注：每条均列出<b>当前原文 → 天和建议 → 我们的思考/代码核查 → 对应改法</b>。切换下方选项可实时预览合成后的整段英文，确认后点底部「一键复制意见」发群即可。</p>
+  </div>
+</header>
+
+<main class="w">
+  <!-- Live Merged Full-Paragraph Preview -->
+  <section class="hero-preview" aria-label="整段合成预览">
+    <div class="hp-head">
+      <h2 class="hp-title">整段合成实时预览 <span class="badge-ok">LaTeX 实测：刚好 11 整行 · 消除原孤行 · 第一页零溢出</span></h2>
+      <div class="view-tabs" role="tablist">
+        <button class="vt on" id="tabClean" type="button">改后整段（高亮改动）</button>
+        <button class="vt" id="tabDiff" type="button">增删对比视图</button>
+      </div>
+    </div>
+    <div class="abs-box serif" id="previewAbs"></div>
+    <div class="abs-box serif" id="previewIntro"></div>
+    <p class="meta-note">注：第 <b>#6</b> 条（全文图表与正文百分比统一保留 1 位小数，如 <code>49.4%</code>）已先行更新至 Overleaf（commit <code>6f4590d</code>）；其余文字改动待核对确认后一并写入。</p>
+  </section>
+
+  <!-- Card 1 -->
+  <section class="cd" data-id="c1" data-lb="1. 认知负担与 Agent Token 开销">
+    <div class="ch">
+      <h2 class="ct">1. 弱化“开发者”并列叙事，直接落到 Agent Token 开销与动词对齐</h2>
+      <span class="tag">Abstract · 第 2 句</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl"><span>① 当前原文</span></div>
+        <p class="en-qt">"As repositories grow sprawling, developers face higher cognitive load and coding agents spend far more tokens reading, modifying and running code."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl"><span>② 天和的建议</span></div>
+        <p class="en-qt">"This bloat raises cognitive load, leading directly to a higher token cost for agents to understand, modify, and run code."</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl"><span>③ 我们的思考与建议</span></div>
+        <p><b>完全赞同。</b>一来本文所有定量实验都测的是 Coding Agent（没有做人类开发者的受试实验），把焦点收拢到 Agent 上避免审稿人追问 human study；二来把 <code>reading</code> 改为 <code>understand</code> 后，与摘要末句及下游评测（Fig. 6）的 <code>understanding / modification / execution</code> 术语严丝合缝。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl"><span>④ 对应改法</span></div>
+        <p class="en-qt">"<span class="hl">This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code.</span>"</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="rec" data-cp="同意按天和建议改（聚焦 coding agents + 对齐 understand, modify and run）">推荐：采纳该改法</button>
+        <button class="pl" value="keep" data-cp="保留当前原文（保留 developers 并列）">保留当前原文</button>
+      </div>
+      <input class="note-in" type="text" placeholder="可选补充备注（如个别用词微调）…">
+    </div>
+  </section>
+
+  <!-- Card 2 -->
+  <section class="cd" data-id="c2" data-lb="2. 代码行数 ≠ 认知负担/结构复杂度">
+    <div class="ch">
+      <h2 class="ct">2. 点明“单纯压代码行数 ≠ 降低结构复杂度与认知负担”</h2>
+      <span class="tag">Abstract · 第 2–3 句衔接</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl"><span>① 当前原文</span></div>
+        <p>（上一轮术语对齐时把旧版 <code>rather than line count alone</code> 移到了 Intro 第一段第 3 句，当前 Abstract 此处无对应解释，直接跳到了 <code>We present nanolize...</code>）</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl"><span>② 天和的建议</span></div>
+        <p>“这里是不是可以多加一些解释比如说代码行数和代码质量（带来的 cognitive load）并不等价”</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl"><span>③ 我们的思考与评价</span></div>
+        <p><b>很有必要，而且放在第 2 句和第 3 句之间做短桥接效果最好。</b>如果只读摘要，外部读者容易把“缩减仓库”误解成压行号（code golf / 删换行合写一行）。用一句 9 个词的短句点明“光压行数消不掉结构冗余”，不仅把逻辑讲透，还自然引出后面“为什么必须从头重写而不是原地改代码”，且配合第 3、4 点的精简完全不增加摘要总行数。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl"><span>④ 对应改法（两档可选）</span></div>
+        <p class="en-qt"><b>推荐（独立短句桥接，9 词）：</b>"<span class="hl">Simply compressing line counts does not remove this structural clutter.</span> We present <b><i>nanolize</i></b>..."</p>
+        <p class="en-qt"><b>备选（嵌在第 3 句末，更省字）：</b>"...into compact, behavior-preserving implementations that cut downstream token cost <span class="hl">through cleaner structure rather than shorter lines alone</span>."</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="rec" data-cp="采纳独立短句桥接（Simply compressing line counts does not remove this structural clutter.）">推荐：独立短句桥接</button>
+        <button class="pl" value="alt" data-cp="采纳句末短语版（through cleaner structure rather than shorter lines alone）">备选：句末短语版</button>
+        <button class="pl" value="keep" data-cp="摘要不单加，仅保留 Intro 第一段里的解释">不在摘要单加</button>
+      </div>
+      <input class="note-in" type="text" placeholder="可选补充备注…">
+    </div>
+  </section>
+
+  <!-- Card 3 -->
+  <section class="cd" data-id="c3" data-lb="3. 重写与验证解耦精简">
+    <div class="ch">
+      <h2 class="ct">3. 合并精简“重写与验证解耦 + 从头重写”</h2>
+      <span class="tag">Abstract · 第 4–5 句</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl"><span>① 当前原文（30 词，original 重复两次）</span></div>
+        <p class="en-qt">"The method separates writing from checking. An agent rewrites the repository from scratch, working from a behavioral specification of the original repository rather than editing the original code in place."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl"><span>② 天和的建议</span></div>
+        <p class="en-qt">"Rather than editing existing code in place, Nanolize decouples rewriting from verification."</p>
+        <p>“感觉可以简洁一点表达，然后留出内容给一些要解释的词🤔”</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl"><span>③ 我们的思考与建议</span></div>
+        <p><b>直接采纳天和的句式骨架。</b>把两句合为一句紧凑表达，保留 <code>from scratch</code> 和 <code>behavioral specification</code> 两个核心要素，直接省下 7 个词给第 2 点和第 4 点腾出空间。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl"><span>④ 对应改法（23 词）</span></div>
+        <p class="en-qt">"<span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch using only a behavioral specification.</span>"</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="rec" data-cp="按天和句式合并精简（Rather than editing existing code in place, nanolize decouples rewriting from verification...）">推荐：采纳合并精简版</button>
+        <button class="pl" value="keep" data-cp="保留原两句写法">保留当前原文</button>
+      </div>
+      <input class="note-in" type="text" placeholder="可选补充备注…">
+    </div>
+  </section>
+
+  <!-- Card 4 -->
+  <section class="cd" data-id="c4" data-lb="4. 顺带解释 Behavior Checks 概念">
+    <div class="ch">
+      <h2 class="ct">4. 自然引出为什么叫 <code>Behavior checks</code>，同时保留“补强测试”贡献</h2>
+      <span class="tag">Abstract · 第 6 句</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl"><span>① 当前原文（30 词）</span></div>
+        <p class="en-qt">"Behavior checks are strengthened and frozen on the original repository before any new code is tested and then used to determine whether the new code preserves the selected behavior."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl"><span>② 天和的建议</span></div>
+        <p>“这里可以说我们在原 repo 下会记录一些严谨的测试结果作为检查点？类似的表达可以是：<br><span class="en-qt">Nanolize first records behavioral test results on the original repository as fixed checks to verify the rewritten code.</span><br>算是顺带解释了一下为什么会出现 Checks 这个概念”</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl"><span>③ 我们的思考与综合方案</span></div>
+        <p><b>天和抓的读者痛点非常准</b>——原文一上来主语就是 <code>Behavior checks</code>，读者确实缺一层“从原仓库测试输出 → 变成固定检查项”的直觉铺垫，且后半句偏绕。</p>
+        <p>唯一要注意的是：不能漏掉 <b><code>strengthens</code>（补强原测试盲区）</b>——因为 Nanolize 不只是跑一遍原仓库现成测试录输出，还会用 knock-out 筛查盲区并由 Test Designer 补写缺失的公开接口测试（例如 <code>requests</code> 原测试仅 9 项，补写了 82 项）。因此我们把天和的句式和 <code>strengthens</code> 合二为一：既解释清了 <code>checks</code> 的来历，又守住了方法贡献，还比原句短了 6 个词。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl"><span>④ 对应改法（24 词）</span></div>
+        <p class="en-qt">"<span class="hl">Meanwhile, <b><i>nanolize</i></b> strengthens the original tests and records their baseline outputs on the original repository as frozen behavior checks to verify the rewritten code.</span>"</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="rec" data-cp="采纳综合改法（strengthens the original tests and records their baseline outputs on the original repository as frozen behavior checks...）">推荐：采纳综合改法（补强测试 + 录基线为 frozen checks）</button>
+        <button class="pl" value="alt" data-cp="使用天和原例句（records behavioral test results on the original repository as fixed checks...）">备选：天和精简原句</button>
+        <button class="pl" value="keep" data-cp="保留当前原文">保留当前原文</button>
+      </div>
+      <input class="note-in" type="text" placeholder="可选补充备注…">
+    </div>
+  </section>
+
+  <!-- Card 5 -->
+  <section class="cd" data-id="c5" data-lb="5. Detectron2 的 Python/C++/CUDA 表述">
+    <div class="ch">
+      <h2 class="ct">5. Detectron2 是否在摘要强调 Python + C++ + CUDA？（附源码与实验核查）</h2>
+      <span class="tag amber">Abstract · 第 7–9 句 · 需结合白名单事实确认</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl"><span>① 当前原文</span></div>
+        <p class="en-qt">"Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, <b><i>nanolize</i></b> reduces source and configuration tokens by 49.4% on average (excluding files kept unchanged). ... Across 14 additional rewrites spanning seven languages and diverse domains, whole-repository source tokens fall by 54.4% on average."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl"><span>② 天和的建议</span></div>
+        <p>“这里需要强调一下这个 repo 的综合性吗，不仅包含 py，也包含了 cpp 和 cuda”</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl"><span>③ 代码仓库与实验记录核查结果</span></div>
+        <p>我们专门核对了原版 Detectron2 仓库（<code>247691a1c</code>）及论文各次运行的原始工程记录：</p>
+        <ul>
+          <li><b>原仓库构成：</b>共 655 个源码+配置文件（861.6k tokens），其中确实含 <b>21 个 C++/CUDA 文件</b>（7 个 <code>.cu</code>、7 个 <code>.cpp</code>、7 个 <code>.h</code>，共 6,358 行 / 53.0k tokens，占 6.15%，核心是 <code>detectron2/layers/csrc/</code> 下的 17 个算子文件）。</li>
+          <li><b>重写中的真实处理：</b>遵循正文 §2.5 的白名单机制（手写 GPU/CUDA 算子原样保留不重写），在 Table 1（<code>-36.3%</code>, <code>268/268</code>）与 Table 2（Core <code>-59.4%</code>, <code>67/67</code>）中，<code>detectron2/layers/csrc/</code> 全部作为 <b>224 个白名单保留文件</b>之一原样透传，<b>未让 Agent 重写 C++/CUDA 源码，且已从 <code>49.4%</code> 分母中剔除</b>（正文 §3.1 称 Table 1 为 9 个 Python 仓库，§3.3 注明复用了原版 C++/CUDA 编译扩展，Table 2 语言列亦标为 <code>Python</code>）。</li>
+          <li><b>结论与建议：</b>若直接在 Detectron2 后写“重写了 Python/C++/CUDA”易被审稿人对照 §3.3 挑刺 overclaim。但有两种 <b>100% 事实严密</b>的体现方式供选：
+            <br>· <b>方案 A（最稳妥）：</b>Detectron2 处保持原状，在紧接着下一句 14 个多语言重写里直接点名编译型语言 <code>including C, C++, Rust and Go</code>（Table 2 的 <code>lz4</code> 和 <code>llama.cpp</code> 是真从头重写的 C/C++）。
+            <br>· <b>方案 B（点出混合仓库 + 呼应白名单）：</b>写明 Detectron2 带有自定义 C++/CUDA 算子，同时把句尾括号写为 <code>(keeping whitelisted files such as device kernels unchanged)</code>，既体现大工程复杂度，又与 Fig. 5 白名单严丝合缝。
+          </li>
+        </ul>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl"><span>④ 对应改法对照</span></div>
+        <p class="en-qt"><b>推荐方案 A（在下一句点明 C/C++/Rust/Go）：</b>"...Across 14 additional rewrites spanning seven languages<span class="hl">---including C, C++, Rust and Go---</span>whole-repository source tokens fall by 54.4% on average."</p>
+        <p class="en-qt"><b>备选方案 B（在 Detectron2 处点出算子并呼应白名单）：</b>"...including Detectron2, a large-scale computer vision framework <span class="hl">with custom C++/CUDA operators</span>, <b><i>nanolize</i></b> reduces rewritten source and configuration tokens by 49.4% on average <span class="hl">(keeping whitelisted files such as device kernels unchanged)</span>."</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="rec" data-cp="方案 A：Detectron2 不单提 CUDA，在下一句 7 种语言处点明 C, C++, Rust and Go（零歧义最稳妥）">推荐方案 A：在下一句点明 C / C++ / Rust / Go</button>
+        <button class="pl" value="alt" data-cp="方案 B：Detectron2 写 with custom C++/CUDA operators 并配括号 keeping whitelisted files such as device kernels unchanged">备选方案 B：点出 C++/CUDA 算子 + 呼应白名单保留</button>
+        <button class="pl" value="keep" data-cp="两句均维持现状不额外展开语言">维持现状</button>
+      </div>
+      <input class="note-in" type="text" placeholder="可选补充备注…">
+    </div>
+  </section>
+
+  <!-- Card 6 -->
+  <section class="cd done-card" data-id="c6" data-lb="6. 百分比小数位统一为 1 位">
+    <div class="ch">
+      <h2 class="ct">6. 全文图表与正文百分比统一保留 1 位小数</h2>
+      <span class="tag green">已采纳并上线 Overleaf (`6f4590d`)</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl"><span>① 原先状态</span></div>
+        <p>同一段摘要里混用了两位小数（<code>49.43%</code>，来自 Table 1 与 Fig. 1）和一位小数（<code>54.4%</code> 来自 Table 2；<code>36.5% / 24.2% / 35.1%</code> 来自下游任务）。</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl"><span>② 天和的建议</span></div>
+        <p>“小数点是不是统一为一位比较好”</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl"><span>③ 执行与原始数据校对结果</span></div>
+        <p><b>已在群里征求意见并完成全局统一（commit <code>6f4590d</code>）：</b>核对了 Table 1 全部 9 个仓库的未舍入原始 <code>cl100k_base</code> token 数（含修正二次舍入边界：<code>packaging</code> Goal mode 精确值为 <code>-38.1495% → -38.1%</code>），已同步更新 Abstract、Fig. 1 柱状图（<code>−49.4%</code>）及图注、Intro、§3.3、Table 1 全部行与均值（<code>-49.4%</code> vs. <code>-38.5%</code>）以及 Conclusion。（美元金额 <code>Cost (USD)</code> 仍按英文货币惯例保留美分两位小数。）</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="rec" data-cp="已全局统一百分比为 1 位小数（确认无误）">已上线：全文及图 1 百分比统一保留 1 位小数</button>
+      </div>
+      <input class="note-in" type="text" placeholder="可选补充备注…">
+    </div>
+  </section>
+
+  <!-- Card 7 -->
+  <section class="cd" data-id="c7" data-lb="7. Intro 开篇合并为单一主线">
+    <div class="ch">
+      <h2 class="ct">7. Intro 第一段收束：把“两件事”统合为“按用户所需范围（All / Core / Selected）重写”</h2>
+      <span class="tag">Introduction · 第 1 段末句</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl"><span>① 当前原文（旧版写 "It does two things"，现版仍分两截递进）</span></div>
+        <p class="en-qt">"<b><i>nanolize</i></b> rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1). It removes redundant structure while preserving full-repository behavior, and when desired, shrinks the codebase further by keeping only user-selected features and their required dependencies."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl"><span>② 天和的建议</span></div>
+        <p>“感觉第二个事情其实会被第一个事情包含，不是并行的关系感觉？要不写成一件事情就是 nanolize code，用户可以根据需要的功能（保留 core，或者指定的 features 或者 all 来重写）”</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl"><span>③ 我们的思考与建议</span></div>
+        <p><b>非常有道理。</b>保留全量功能（<code>All features</code>）本来就是功能选择在全集下的特例；合并成“一件事——根据用户选定的功能范围（<code>all</code> / <code>core</code> / <code>selected</code>）消去冗余结构、重写为紧凑实现”，不仅消除了逻辑包含感，还与图 3a Review 页预设按钮以及 Table 2 的 <code>Features (All / Core / Selected)</code> 列完全对应。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl"><span>④ 对应改法（Intro 第 1 段最后两句合为一句）</span></div>
+        <p class="en-qt">"<span class="hl"><b><i>nanolize</i></b> rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1), eliminating redundant structure while preserving whatever capability set the user selects---all features, core features, or a custom feature subset with its required dependencies.</span>"</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="rec" data-cp="采纳统合改法（一句讲清按 all / core / custom subset 范围重写去冗余）">推荐：采纳单一主线改法</button>
+        <button class="pl" value="keep" data-cp="保留当前 Intro 第一段末尾两句">保留当前原文</button>
+      </div>
+      <input class="note-in" type="text" placeholder="可选补充备注…">
+    </div>
+  </section>
+</main>
+
+<div class="bar" role="region" aria-label="底部操作栏">
+  <div class="w bi">
+    <span class="bn" id="barNote">全部 7 项已选默认推荐方案</span>
+    <div class="bb">
+      <button class="btn" id="btnReset" type="button">恢复推荐</button>
+      <button class="btn bg" id="btnCopy" type="button">一键复制确认意见</button>
+    </div>
+  </div>
+</div>
+<div class="ts" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  let diffMode = false;
+  const tabClean = document.getElementById("tabClean");
+  const tabDiff = document.getElementById("tabDiff");
+  const boxAbs = document.getElementById("previewAbs");
+  const boxIntro = document.getElementById("previewIntro");
+  const barNote = document.getElementById("barNote");
+  const toast = document.getElementById("toast");
+  let tm;
+
+  const tip = (m) => {
+    toast.textContent = m;
+    toast.classList.add("show");
+    clearTimeout(tm);
+    tm = setTimeout(() => toast.classList.remove("show"), 2200);
+  };
+
+  const valOf = (id) => {
+    const el = document.querySelector(`.cd[data-id="${id}"] .pl.on`);
+    return el ? el.value : "rec";
+  };
+
+  const renderPreview = () => {
+    const v1 = valOf("c1"), v2 = valOf("c2"), v3 = valOf("c3"),
+          v4 = valOf("c4"), v5 = valOf("c5"), v7 = valOf("c7");
+
+    const s1 = "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth.";
+
+    let s2;
+    if (v1 === "rec") {
+      s2 = diffMode
+        ? `<span class="del">As repositories grow sprawling, developers face higher cognitive load and coding agents spend far more tokens reading, modifying and running code.</span> <span class="hl">This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code.</span>`
+        : `<span class="hl">This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code.</span>`;
+    } else {
+      s2 = "As repositories grow sprawling, developers face higher cognitive load and coding agents spend far more tokens reading, modifying and running code.";
+    }
+
+    let s2b = "";
+    if (v2 === "rec") {
+      s2b = ` <span class="hl">Simply compressing line counts does not remove this structural clutter.</span>`;
+    }
+
+    const featClause = v7 === "rec"
+      ? (diffMode
+          ? `<span class="del">preserving either all features or only the features a user selects</span><span class="hl">preserving all, core, or user-selected features</span>`
+          : `<span class="hl">preserving all, core, or user-selected features</span>`)
+      : "preserving either all features or only the features a user selects";
+
+    const s3Tail = v2 === "alt"
+      ? ` <span class="hl">through cleaner structure rather than shorter lines alone</span>.`
+      : ".";
+
+    const s3 = `We present <b><i>nanolize</i></b>, which rewrites repositories across diverse domains and programming languages—${featClause}—into compact, behavior-preserving implementations that cut downstream token cost${s3Tail}`;
+
+    let s45;
+    if (v3 === "rec") {
+      s45 = diffMode
+        ? `<span class="del">The method separates writing from checking. An agent rewrites the repository from scratch, working from a behavioral specification of the original repository rather than editing the original code in place.</span> <span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch using only a behavioral specification.</span>`
+        : `<span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch using only a behavioral specification.</span>`;
+    } else {
+      s45 = "The method separates writing from checking. An agent rewrites the repository from scratch, working from a behavioral specification of the original repository rather than editing the original code in place.";
+    }
+
+    let s6;
+    if (v4 === "rec") {
+      s6 = diffMode
+        ? `<span class="del">Behavior checks are strengthened and frozen on the original repository before any new code is tested and then used to determine whether the new code preserves the selected behavior.</span> <span class="hl">Meanwhile, <b><i>nanolize</i></b> strengthens the original tests and records their baseline outputs on the original repository as frozen behavior checks to verify the rewritten code.</span>`
+        : `<span class="hl">Meanwhile, <b><i>nanolize</i></b> strengthens the original tests and records their baseline outputs on the original repository as frozen behavior checks to verify the rewritten code.</span>`;
+    } else if (v4 === "alt") {
+      s6 = `<span class="hl"><b><i>nanolize</i></b> first records behavioral test results on the original repository as fixed checks to verify the rewritten code.</span>`;
+    } else {
+      s6 = "Behavior checks are strengthened and frozen on the original repository before any new code is tested and then used to determine whether the new code preserves the selected behavior.";
+    }
+
+    let s7, s9;
+    if (v5 === "alt") {
+      s7 = `Across nine open-source repositories, including Detectron2, a large-scale computer vision framework <span class="hl">with custom C++/CUDA operators</span>, <b><i>nanolize</i></b> reduces <span class="hl">rewritten</span> source and configuration tokens by <span class="hl">49.4%</span> on average <span class="hl">(keeping whitelisted files such as device kernels unchanged)</span>.`;
+      s9 = "Across 14 additional rewrites spanning seven languages and diverse domains, whole-repository source tokens fall by 54.4% on average.";
+    } else if (v5 === "rec") {
+      s7 = `Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, <b><i>nanolize</i></b> reduces source and configuration tokens by <span class="hl">49.4%</span> on average (excluding files kept unchanged).`;
+      s9 = diffMode
+        ? `Across 14 additional rewrites spanning seven languages <span class="del">and diverse domains</span><span class="hl">—including C, C++, Rust and Go—</span>whole-repository source tokens fall by 54.4% on average.`
+        : `Across 14 additional rewrites spanning seven languages<span class="hl">—including C, C++, Rust and Go—</span>whole-repository source tokens fall by 54.4% on average.`;
+    } else {
+      s7 = `Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, <b><i>nanolize</i></b> reduces source and configuration tokens by <span class="hl">49.4%</span> on average (excluding files kept unchanged).`;
+      s9 = "Across 14 additional rewrites spanning seven languages and diverse domains, whole-repository source tokens fall by 54.4% on average.";
+    }
+
+    const s8 = "The rewrites pass all 722 frozen behavior checks.";
+    const s10 = "In a separate downstream evaluation on Detectron2, agents using the rewrite spend 36.5% fewer tokens on understanding, 24.2% fewer on modification and 35.1% fewer on execution than agents using the original repository.";
+
+    boxAbs.innerHTML = `<span class="abs-label">Abstract 合成预览</span><b>Abstract:</b> ${s1} ${s2}${s2b} ${s3} ${s45} ${s6} ${s7} ${s8} ${s9} ${s10}`;
+
+    const introBase = "Real-world software libraries across diverse domains and languages—from machine learning frameworks and inference engines to web UI libraries, systems tools and developer utilities—grow large and layered as optional features, compatibility layers and scattered abstractions accumulate. This sprawl raises comprehension effort for developers and translates directly into the tokens coding agents spend exploring, modifying and running code. Simply cramming logic into fewer lines does not reduce that cost; the codebase needs cleaner module structure and fewer moving parts.";
+    let introEnd;
+    if (v7 === "rec") {
+      introEnd = diffMode
+        ? `<span class="del"><b><i>nanolize</i></b> rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1). It removes redundant structure while preserving full-repository behavior, and when desired, shrinks the codebase further by keeping only user-selected features and their required dependencies.</span> <span class="hl"><b><i>nanolize</i></b> rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1), eliminating redundant structure while preserving whatever capability set the user selects—all features, core features, or a custom feature subset with its required dependencies.</span>`
+        : `<span class="hl"><b><i>nanolize</i></b> rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1), eliminating redundant structure while preserving whatever capability set the user selects—all features, core features, or a custom feature subset with its required dependencies.</span>`;
+    } else {
+      introEnd = "<b><i>nanolize</i></b> rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1). It removes redundant structure while preserving full-repository behavior, and when desired, shrinks the codebase further by keeping only user-selected features and their required dependencies.";
+    }
+    boxIntro.innerHTML = `<span class="abs-label">1. Introduction 第 1 段合成预览</span>${introBase} ${introEnd}`;
+
+    const cards = [...document.querySelectorAll(".cd")];
+    const recCount = cards.filter(c => c.querySelector(".pl.on").value === "rec").length;
+    barNote.textContent = recCount === cards.length
+      ? `全部 ${cards.length}/${cards.length} 项已选推荐方案`
+      : `已选 ${cards.length}/${cards.length} 项（其中 ${cards.length - recCount} 项改选自定义方案）`;
+  };
+
+  document.querySelectorAll(".cd").forEach(card => {
+    card.querySelectorAll(".pl").forEach(btn => {
+      btn.addEventListener("click", () => {
+        card.querySelectorAll(".pl").forEach(x => x.classList.remove("on"));
+        btn.classList.add("on");
+        renderPreview();
+      });
+    });
+  });
+
+  tabClean.addEventListener("click", () => {
+    diffMode = false;
+    tabClean.classList.add("on");
+    tabDiff.classList.remove("on");
+    renderPreview();
+  });
+  tabDiff.addEventListener("click", () => {
+    diffMode = true;
+    tabDiff.classList.add("on");
+    tabClean.classList.remove("on");
+    renderPreview();
+  });
+
+  document.getElementById("btnReset").addEventListener("click", () => {
+    document.querySelectorAll(".cd").forEach(c => {
+      c.querySelectorAll(".pl").forEach(p => p.classList.toggle("on", p.value === "rec"));
+      const inp = c.querySelector(".note-in");
+      if (inp) inp.value = "";
+    });
+    renderPreview();
+    tip("已恢复全部默认推荐方案");
+  });
+
+  document.getElementById("btnCopy").addEventListener("click", () => {
+    const lines = ["【nanolize 摘要与开篇 #1–#7 核对意见】"];
+    document.querySelectorAll(".cd").forEach(c => {
+      const p = c.querySelector(".pl.on");
+      const note = (c.querySelector(".note-in")?.value || "").trim();
+      let line = `- ${c.dataset.lb}：${p.dataset.cp}`;
+      if (note) line += `（补充：${note}）`;
+      lines.push(line);
+    });
+    const txt = lines.join("\n");
+    const fallback = () => {
+      const t = document.createElement("textarea");
+      t.value = txt;
+      t.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      t.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).catch(fallback);
+    } else {
+      fallback();
+    }
+    tip("已复制 7 条确认意见，可直接粘贴到微信");
+  });
+
+  renderPreview();
+})();
+</script>
+</body>
+</html>
