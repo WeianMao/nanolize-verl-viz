@@ -328,8 +328,8 @@ main{padding-top:14px;display:flex;flex-direction:column;gap:12px}
         <p><b>直接采纳天和的句式骨架。</b>把两句合为一句紧凑表达，保留 <code>from scratch</code> 和 <code>behavioral specification</code> 两个核心要素，直接省下 7 个词给第 2 点和第 4 点腾出空间。</p>
       </div>
       <div class="blk b-prop">
-        <div class="blk-lbl"><span>④ 对应改法（23 词）</span></div>
-        <p class="en-qt">"<span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch using only a behavioral specification.</span>"</p>
+        <div class="blk-lbl"><span>④ 对应改法（25 词，零信息删减）</span></div>
+        <p class="en-qt">"<span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch from a behavioral specification of the original repository.</span>"</p>
       </div>
     </div>
     <div class="decide-row">
@@ -362,8 +362,8 @@ main{padding-top:14px;display:flex;flex-direction:column;gap:12px}
         <p>唯一要注意的是：不能漏掉 <b><code>strengthens</code>（补强原测试盲区）</b>——因为 Nanolize 不只是跑一遍原仓库现成测试录输出，还会用 knock-out 筛查盲区并由 Test Designer 补写缺失的公开接口测试（例如 <code>requests</code> 原测试仅 9 项，补写了 82 项）。因此我们把天和的句式和 <code>strengthens</code> 合二为一：既解释清了 <code>checks</code> 的来历，又守住了方法贡献，还比原句短了 6 个词。</p>
       </div>
       <div class="blk b-prop">
-        <div class="blk-lbl"><span>④ 对应改法（24 词）</span></div>
-        <p class="en-qt">"<span class="hl">Meanwhile, <b><i>nanolize</i></b> strengthens the original tests and records their baseline outputs on the original repository as frozen behavior checks to verify the rewritten code.</span>"</p>
+        <div class="blk-lbl"><span>④ 对应改法（保留“补强测试 + 测新代码前先冻结”完整时序）</span></div>
+        <p class="en-qt">"<span class="hl">Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior.</span>"</p>
       </div>
     </div>
     <div class="decide-row">
@@ -550,8 +550,8 @@ main{padding-top:14px;display:flex;flex-direction:column;gap:12px}
     let s45;
     if (v3 === "rec") {
       s45 = diffMode
-        ? `<span class="del">The method separates writing from checking. An agent rewrites the repository from scratch, working from a behavioral specification of the original repository rather than editing the original code in place.</span> <span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch using only a behavioral specification.</span>`
-        : `<span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch using only a behavioral specification.</span>`;
+        ? `<span class="del">The method separates writing from checking. An agent rewrites the repository from scratch, working from a behavioral specification of the original repository rather than editing the original code in place.</span> <span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch from a behavioral specification of the original repository.</span>`
+        : `<span class="hl">Rather than editing existing code in place, <b><i>nanolize</i></b> decouples rewriting from verification: an agent rewrites the repository from scratch from a behavioral specification of the original repository.</span>`;
     } else {
       s45 = "The method separates writing from checking. An agent rewrites the repository from scratch, working from a behavioral specification of the original repository rather than editing the original code in place.";
     }
@@ -559,8 +559,8 @@ main{padding-top:14px;display:flex;flex-direction:column;gap:12px}
     let s6;
     if (v4 === "rec") {
       s6 = diffMode
-        ? `<span class="del">Behavior checks are strengthened and frozen on the original repository before any new code is tested and then used to determine whether the new code preserves the selected behavior.</span> <span class="hl">Meanwhile, <b><i>nanolize</i></b> strengthens the original tests and records their baseline outputs on the original repository as frozen behavior checks to verify the rewritten code.</span>`
-        : `<span class="hl">Meanwhile, <b><i>nanolize</i></b> strengthens the original tests and records their baseline outputs on the original repository as frozen behavior checks to verify the rewritten code.</span>`;
+        ? `<span class="del">Behavior checks are strengthened and frozen on the original repository before any new code is tested and then used to determine whether the new code preserves the selected behavior.</span> <span class="hl">Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior.</span>`
+        : `<span class="hl">Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior.</span>`;
     } else if (v4 === "alt") {
       s6 = `<span class="hl"><b><i>nanolize</i></b> first records behavioral test results on the original repository as fixed checks to verify the rewritten code.</span>`;
     } else {
