@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>nanolize 引言新评论更新审阅（12月2日 #1–#5）</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{
+  background:#F6F8FA;
+  color:#1D2022;
+  font:14.5px/1.56 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+body{
+  margin:0;
+  padding-bottom:calc(82px + env(safe-area-inset-bottom,0px));
+  overflow-x:clip;
+}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+code{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.87em;background:#F2F5F8;padding:1px 5px;
+  border-radius:4px;border:1px solid #E2E7EE;overflow-wrap:anywhere;
+}
+.w{max-width:840px;margin:0 auto;padding:0 14px}
+header{
+  background:#FFF;border-bottom:1px solid #DFE4EA;border-top:3.5px solid #76B900;
+  padding:16px 0 14px;
+}
+h1,.serif{font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif}
+h1{margin:0 0 5px;font-size:clamp(1.2rem,2.9vw,1.45rem);font-weight:700;line-height:1.28}
+.sub{margin:0;font-size:13.2px;color:#4A5158;line-height:1.5}
+main{padding-top:14px;display:flex;flex-direction:column;gap:12px}
+
+.hero-preview{
+  background:#FFF;border:1px solid #CFE3B2;border-radius:12px;
+  padding:14px 16px;box-shadow:0 1px 3px rgba(29,32,34,.03);
+}
+.hp-head{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:8px;margin-bottom:8px;
+}
+.hp-title{margin:0;font-size:14.5px;font-weight:700;color:#2C440F;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.badge-ok{
+  font-size:11.5px;font-weight:600;color:#2C440F;
+  background:#EDF8DF;border:1px solid #BFE38E;border-radius:99px;padding:2px 9px;
+}
+.view-tabs{display:inline-flex;background:#F2F5F8;border-radius:8px;padding:2px;border:1px solid #E1E6EC}
+.vt{
+  border:none;background:transparent;padding:4px 10px;border-radius:6px;
+  font-size:12px;font-weight:600;color:#555D66;cursor:pointer;
+}
+.vt.on{background:#FFF;color:#1D2022;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.abs-box{
+  margin-top:7px;padding:11px 13px;background:#FBFDF9;
+  border:1px solid #DCEBC7;border-radius:8px;
+  font-size:13.5px;line-height:1.62;color:#1D2022;
+}
+.abs-label{
+  display:block;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  font-size:11.5px;font-weight:700;color:#4B7800;margin-bottom:4px;
+}
+.hl{background:#E5F6CE;border-bottom:1.5px solid #76B900;padding:0 2px;border-radius:3px}
+.del{background:#FFEAEA;color:#8A1F2D;text-decoration:line-through;padding:0 2px;border-radius:3px}
+.meta-note{margin:8px 0 0;font-size:12px;color:#5C646D}
+
+.cd{
+  background:#FFF;border:1px solid #DFE4EA;border-radius:12px;
+  padding:14px 16px;box-shadow:0 1px 2px rgba(29,32,34,.025);
+}
+.ch{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.ct{margin:0;font-size:15px;font-weight:700;color:#1D2022}
+.tag{
+  font-size:11.5px;font-weight:600;color:#2C440F;
+  background:#EAF7D8;border:1px solid #B7DF82;
+  border-radius:99px;padding:1px 8px;line-height:1.45;
+}
+.grid4{display:flex;flex-direction:column;gap:8px}
+.blk{padding:9px 11px;border-radius:8px;font-size:13.2px;line-height:1.56;border:1px solid #EAECEF}
+.blk-lbl{font-size:11.5px;font-weight:700;margin-bottom:3px}
+.b-orig{background:#F9FAFB;border-left:3px solid #9AA2AC}
+.b-orig .blk-lbl{color:#525A63}
+.b-th{background:#FFFBF0;border-color:#F5E6B8;border-left:3px solid #D9A300}
+.b-th .blk-lbl{color:#7A5800}
+.b-our{background:#F4F8FF;border-color:#D6E6FF;border-left:3px solid #1E70EB}
+.b-our .blk-lbl{color:#124EA8}
+.b-prop{background:#F5FBEF;border-color:#CFE8B4;border-left:3px solid #76B900}
+.b-prop .blk-lbl{color:#365900}
+.en-qt{font-family:Georgia,"Times New Roman",serif;font-size:13.4px;line-height:1.56;color:#1D2022}
+.blk p{margin:0}
+.blk p + p{margin-top:5px}
+
+.decide-row{
+  margin-top:10px;padding-top:9px;border-top:1px dashed #E2E7EE;
+  display:flex;flex-direction:column;gap:7px;
+}
+.ps{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pl{
+  position:relative;display:inline-block;padding:5px 12px 5px 27px;
+  border-radius:99px;border:1px solid #D8DFE6;background:#FFF;
+  font-size:12.5px;font-weight:500;color:#484E54;cursor:pointer;line-height:1.38;
+}
+.pl::before{
+  content:"";position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:12px;height:12px;border-radius:50%;border:1.5px solid #AEB6BF;background:#FFF;
+}
+.pl.on{border-color:#76B900;background:#F3FAE9;color:#2E4D00;font-weight:600}
+.pl.on::before{border-color:#76B900;box-shadow:inset 0 0 0 3px #76B900}
+.note-in{
+  width:100%;padding:6px 10px;border:1px solid #E2E7EE;border-radius:7px;
+  font-size:12.5px;background:#FAFBFD;color:#1D2022;
+}
+.note-in:focus{outline:none;border-color:#76B900;background:#FFF}
+
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid #DFE4EA;padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px));
+}
+.bi{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bn{font-size:12.5px;color:#484E54;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bb{display:flex;gap:8px;flex-shrink:0}
+.btn{
+  border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;
+  cursor:pointer;border:1px solid #DFE4EA;background:#FFF;white-space:nowrap;
+}
+.bg{background:#76B900;border-color:#76B900;color:#FFF}
+.ts{
+  position:fixed;left:50%;bottom:68px;transform:translateX(-50%) translateY(8px);
+  background:#1D2022;color:#FFF;padding:7px 16px;border-radius:99px;
+  font-size:12.5px;opacity:0;pointer-events:none;transition:.16s;z-index:50;white-space:nowrap;
+}
+.ts.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <h1><i>nanolize</i> 引言新评论更新审阅（12月2日 · 共 5 条）</h1>
+    <p class="sub">天和在 <code>1. Introduction</code> 第 1～2 段新增了 5 条批注，5 条均切中痛点且彼此连贯，<b>已合并更新至 Overleaf（commit <code>31573ee</code>）</b>。下方可审阅整段清样与逐条前后对照；如有任何想再微调之处，勾选备注后点底部一键复制即可。</p>
+  </div>
+</header>
+
+<main class="w">
+  <!-- Full Paragraphs 1 & 2 Merged Preview -->
+  <section class="hero-preview" aria-label="Introduction 第 1–2 段审阅视图">
+    <div class="hp-head">
+      <h2 class="hp-title">1. Introduction 第 1–2 段已上线版本 <span class="badge-ok">LaTeX 实测：第 1 页右栏底刚好收完第 2 段 · 零孤行 · 全文 15 页不变</span></h2>
+      <div class="view-tabs" role="tablist">
+        <button class="vt on" id="tabClean" type="button">已上线清样（绿底标出更新）</button>
+        <button class="vt" id="tabDiff" type="button">修改前后逐句对比</button>
+      </div>
+    </div>
+    <div class="abs-box serif" id="boxP1"></div>
+    <div class="abs-box serif" id="boxP2"></div>
+    <p class="meta-note">排版核验：第 2 段末句 <code>...deterministic verifier code—not a model—decides what passes.</code> 恰好落在第 1 页右栏最后一行，第 2 页左栏直接从第 3 段（<code>A top-level controller...</code>）整齐起头。</p>
+  </section>
+
+  <!-- Item 1 -->
+  <section class="cd" data-lb="1. 开篇第一句引入 Coding Agents 时代背景">
+    <div class="ch">
+      <h2 class="ct">1. 开篇第一句直接点出 Coding Agents 参与演进与仓库膨胀</h2>
+      <span class="tag">Intro 第 1 段 · 第 1 句 · 已上线</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl">① 修改前原文</div>
+        <p class="en-qt">"Real-world software libraries across diverse domains and languages---from machine learning frameworks and inference engines to web UI libraries, systems tools and developer utilities---grow large and layered as optional features, compatibility layers and scattered abstractions accumulate."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl">② 天和的新评论（12月2日 17:00）</div>
+        <p class="en-qt">"As coding agents become more involved across the software ecosystem, repositories are growing increasingly bloated."</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl">③ 合理性评估与采纳细节</div>
+        <p><b>非常合理。</b>原先第一句主谓语中间隔了 20 个词的破折号插入语，且漏了与摘要首句呼应的“Coding Agent 加速代码膨胀”时代背景。我们直接采用天和的开篇主句骨架，同时用短插入语保留“原有开源库长期积累可选功能、兼容层与零散抽象”这一客观背景（避免审稿人误以为实验里的经典开源库全是由 Agent 写出来的）。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl">④ 已更新写法</div>
+        <p class="en-qt">"<span class="hl">As coding agents become more involved across the software ecosystem, repositories---already layered with years of optional features, compatibility layers and scattered abstractions---are growing increasingly bloated.</span>"</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="ok" data-cp="确认通过">确认通过</button>
+        <button class="pl" value="tweak" data-cp="建议再微调">还想微调</button>
+      </div>
+      <input class="note-in" type="text" placeholder="如需微调可在此备注…">
+    </div>
+  </section>
+
+  <!-- Item 2 -->
+  <section class="cd" data-lb="2. 统一 cognitive load 与 understand/modify/run 术语">
+    <div class="ch">
+      <h2 class="ct">2. 对齐 <code>cognitive load</code> 与 <code>understanding, modifying and running</code></h2>
+      <span class="tag">Intro 第 1 段 · 第 2 句 · 已上线</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl">① 修改前原文</div>
+        <p class="en-qt">"This sprawl raises comprehension effort for developers and translates directly into the tokens coding agents spend exploring, modifying and running code [19, 45, 51]."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl">② 天和的新评论（12月2日 17:03）</div>
+        <p class="en-qt">"This bloat raises the cognitive load of understanding, modifying, and running code —slowing down developers and directly driving up the token cost for agents~\cite{jimenez2024swebench,yang2024sweagent,wang2025openhands}."</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl">③ 合理性评估与采纳细节</div>
+        <p><b>完全合理，直接采纳。</b>把 <code>comprehension effort</code> 和 <code>exploring</code> 统一回与摘要及下游评测（Fig. 6）完全一致的 <code>cognitive load</code> 与 <code>understanding, modifying and running</code>，并将破折号规范化为 LaTeX <code>---</code>。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl">④ 已更新写法</div>
+        <p class="en-qt">"<span class="hl">This bloat raises the cognitive load of understanding, modifying and running code---slowing down developers and directly driving up token costs for coding agents~\cite{jimenez2024swebench,yang2024sweagent,wang2025openhands}.</span>"</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="ok" data-cp="确认通过">确认通过</button>
+        <button class="pl" value="tweak" data-cp="建议再微调">还想微调</button>
+      </div>
+      <input class="note-in" type="text" placeholder="如需微调可在此备注…">
+    </div>
+  </section>
+
+  <!-- Item 3 -->
+  <section class="cd" data-lb="3. 第 3 句衔接词与更自然的学术措辞">
+    <div class="ch">
+      <h2 class="ct">3. <code>Yet simply compressing code...</code> 衔接与措辞优化</h2>
+      <span class="tag">Intro 第 1 段 · 第 3 句 · 已上线</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl">① 修改前原文</div>
+        <p class="en-qt">"Simply cramming logic into fewer lines does not reduce that cost; the codebase needs cleaner module structure and fewer moving parts."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl">② 天和的新评论（12月2日 17:09）</div>
+        <p class="en-qt">"Yet simply compressing code into fewer lines does not lower this cognitive load; the codebase needs clearer structure and fewer unnecessary dependencies."</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl">③ 合理性评估与采纳细节</div>
+        <p><b>完全合理，直接采纳。</b><code>compressing code</code> 和 <code>fewer unnecessary dependencies</code> 比口语化的 <code>cramming logic</code> / <code>moving parts</code> 更严谨地道，且句首加 <code>Yet</code> 与上下文衔接更顺滑。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl">④ 已更新写法</div>
+        <p class="en-qt">"<span class="hl">Yet simply compressing code into fewer lines does not lower this cognitive load; the codebase needs clearer module structure and fewer unnecessary dependencies.</span>"</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="ok" data-cp="确认通过">确认通过</button>
+        <button class="pl" value="tweak" data-cp="建议再微调">还想微调</button>
+      </div>
+      <input class="note-in" type="text" placeholder="如需微调可在此备注…">
+    </div>
+  </section>
+
+  <!-- Item 4 -->
+  <section class="cd" data-lb="4. 第 4 句加 To this end, we present 引出工作">
+    <div class="ch">
+      <h2 class="ct">4. 补上 <code>To this end, we present nanolize...</code> 自然引出本文方法</h2>
+      <span class="tag">Intro 第 1 段 · 第 4 句 · 已上线</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl">① 修改前原文</div>
+        <p class="en-qt">"<b><i>nanolize</i></b> rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1), eliminating redundant structure while preserving the features the user selects, whether the full set or a subset with its required dependencies."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl">② 天和的新评论（12月2日 17:18）</div>
+        <p class="en-qt">"To this end, we present \nanolize{}, which rewrites a bloated repository into a compact \emph{nano} repository (\cref{fig:teaser}), removing redundant structure while preserving either full behavior or only selected features and their dependencies."</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl">③ 合理性评估与采纳细节</div>
+        <p><b>完全合理，直接采纳。</b>加上 <code>To this end, we present nanolize, which...</code> 后第一段起承转合非常完整；同时保留 <code>full-repository behavior</code> 与 <code>required dependencies</code> 的精确修饰，与正文和 Table 2 的 <code>All / Selected</code> 口径一致。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl">④ 已更新写法</div>
+        <p class="en-qt">"<span class="hl">To this end, we present <b><i>nanolize</i></b>, which rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1), removing redundant structure while preserving either full-repository behavior or only selected features and their required dependencies.</span>"</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="ok" data-cp="确认通过">确认通过</button>
+        <button class="pl" value="tweak" data-cp="建议再微调">还想微调</button>
+      </div>
+      <input class="note-in" type="text" placeholder="如需微调可在此备注…">
+    </div>
+  </section>
+
+  <!-- Item 5 -->
+  <section class="cd" data-lb="5. 消除第 1–2 段割裂感，延后自然引出 author 角色">
+    <div class="ch">
+      <h2 class="ct">5. 补齐第 1→2 段过渡句，不在未铺垫时突兀抛出 <code>author</code> 角色名</h2>
+      <span class="tag">Intro 第 2 段 · 段落衔接与角色引入 · 已上线</span>
+    </div>
+    <div class="grid4">
+      <div class="blk b-orig">
+        <div class="blk-lbl">① 修改前原文</div>
+        <p class="en-qt">"Editing an existing codebase in place leaves its file layout and legacy abstractions intact, giving little room to shrink. Instead, once the user selects the target features, an <i>author</i> agent rewrites the repository from scratch in a fresh workspace. It works from a <i>behavioral specification</i> ... A firewall separates writing from checking: a <i>test designer</i> strengthens and freezes behavior checks on the original repository without ever seeing new code, the author never sees test files, and deterministic <i>verifier</i> code---not a model---decides what passes."</p>
+      </div>
+      <div class="blk b-th">
+        <div class="blk-lbl">② 天和的新评论（12月2日 17:21）</div>
+        <p>“这里怎么突然出现 nanolize 的 author agent，感觉这里直接在引入做法了，上下 2 段割裂比较大”</p>
+      </div>
+      <div class="blk b-our">
+        <div class="blk-lbl">③ 合理性评估与采纳细节</div>
+        <p><b>一针见血！</b>原稿第 1 段刚讲完目标（消除冗余结构），第 2 段没做承接就直接跳到内部角色名 <code>an author agent</code>，读者还没建立“系统层面为什么要从头重构 → 为什么引发验证防作弊问题 → 所以才拆分多角色防火墙”的脉络。</p>
+        <p><b>改法：</b>① 段首加过渡句 <code>Achieving such structural reduction requires rethinking how codebases are simplified.</code> 紧扣上段结尾；② 前半段保持以 <code><b><i>nanolize</i></b></code> 为主语讲“从头构建 + 基于行为规范”，不提前抛内部角色名；③ 到段末引出核心设计原则（防火墙隔离写与测）时，再将 <b><code>test designer</code>、<code>author</code> agent、<code>verifier</code></b> 三个分工角色并列对称引出，并自然衔接第 3 段的 <code>controller</code>。</p>
+      </div>
+      <div class="blk b-prop">
+        <div class="blk-lbl">④ 已更新写法</div>
+        <p class="en-qt">"<span class="hl">Achieving such structural reduction requires rethinking how codebases are simplified.</span> Editing an existing codebase in place leaves its file layout and legacy abstractions intact, giving little room to shrink. Instead, once the user selects the target features, <span class="hl"><b><i>nanolize</i></b> rebuilds</span> the repository from scratch in a fresh workspace---working from a <i>behavioral specification</i> of the public interfaces and behavior callers rely on, while trimming comments and documentation to what agents need. Yet rewriting from scratch shifts the risk to verification: existing tests often miss broken features, and capable agents may pass weak evaluations by tailoring code to visible tests, loosening checks or copying the original code. <b><i>nanolize</i></b> addresses this through a single design principle---<i>anti-hacking to ensure functional consistency</i> (Fig. 2, top)---<span class="hl">enforced by a firewall between writing and checking roles:</span> a <i>test designer</i> strengthens and freezes behavior checks on the original repository without ever seeing new code, <span class="hl">an <i>author</i> agent writes new code without ever seeing test files,</span> and deterministic <i>verifier</i> code---not a model---decides what passes."</p>
+      </div>
+    </div>
+    <div class="decide-row">
+      <div class="ps">
+        <button class="pl on" value="ok" data-cp="确认通过">确认通过</button>
+        <button class="pl" value="tweak" data-cp="建议再微调">还想微调</button>
+      </div>
+      <input class="note-in" type="text" placeholder="如需微调可在此备注…">
+    </div>
+  </section>
+</main>
+
+<div class="bar" role="region" aria-label="底部操作栏">
+  <div class="w bi">
+    <span class="bn" id="barNote">5/5 项均为确认通过</span>
+    <div class="bb">
+      <button class="btn bg" id="btnCopy" type="button">一键复制审阅结果</button>
+    </div>
+  </div>
+</div>
+<div class="ts" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  let diffMode = false;
+  const tabClean = document.getElementById("tabClean");
+  const tabDiff = document.getElementById("tabDiff");
+  const boxP1 = document.getElementById("boxP1");
+  const boxP2 = document.getElementById("boxP2");
+  const barNote = document.getElementById("barNote");
+  const toast = document.getElementById("toast");
+  let tm;
+
+  const tip = (m) => {
+    toast.textContent = m;
+    toast.classList.add("show");
+    clearTimeout(tm);
+    tm = setTimeout(() => toast.classList.remove("show"), 2200);
+  };
+
+  const render = () => {
+    if (!diffMode) {
+      boxP1.innerHTML = `<span class="abs-label">Paragraph 1（已上线清样）</span><span class="hl">As coding agents become more involved across the software ecosystem, repositories—already layered with years of optional features, compatibility layers and scattered abstractions—are growing increasingly bloated.</span> <span class="hl">This bloat raises the cognitive load of understanding, modifying and running code—slowing down developers and directly driving up token costs for coding agents [19, 45, 51].</span> <span class="hl">Yet simply compressing code into fewer lines does not lower this cognitive load; the codebase needs clearer module structure and fewer unnecessary dependencies.</span> <span class="hl">To this end, we present <b><i>nanolize</i></b>, which rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1), removing redundant structure while preserving either full-repository behavior or only selected features and their required dependencies.</span>`;
+      boxP2.innerHTML = `<span class="abs-label">Paragraph 2（已上线清样）</span><span class="hl">Achieving such structural reduction requires rethinking how codebases are simplified.</span> Editing an existing codebase in place leaves its file layout and legacy abstractions intact, giving little room to shrink. Instead, once the user selects the target features, <span class="hl"><b><i>nanolize</i></b> rebuilds</span> the repository from scratch in a fresh workspace—working from a <i>behavioral specification</i> of the public interfaces and behavior callers rely on, while trimming comments and documentation to what agents need. Yet rewriting from scratch shifts the risk to verification: existing tests often miss broken features, and capable agents may pass weak evaluations by tailoring code to visible tests, loosening checks or copying the original code. <b><i>nanolize</i></b> addresses this through a single design principle—<i>anti-hacking to ensure functional consistency</i> (Fig. 2, top)—<span class="hl">enforced by a firewall between writing and checking roles:</span> a <i>test designer</i> strengthens and freezes behavior checks on the original repository without ever seeing new code, <span class="hl">an <i>author</i> agent writes new code without ever seeing test files,</span> and deterministic <i>verifier</i> code—not a model—decides what passes.`;
+    } else {
+      boxP1.innerHTML = `<span class="abs-label">Paragraph 1（修改前 vs. 修改后）</span><span class="del">Real-world software libraries across diverse domains and languages—from machine learning frameworks and inference engines to web UI libraries, systems tools and developer utilities—grow large and layered as optional features, compatibility layers and scattered abstractions accumulate. This sprawl raises comprehension effort for developers and translates directly into the tokens coding agents spend exploring, modifying and running code [19, 45, 51]. Simply cramming logic into fewer lines does not reduce that cost; the codebase needs cleaner module structure and fewer moving parts. nanolize rewrites a bloated repository into a compact nano repository (Fig. 1), eliminating redundant structure while preserving the features the user selects, whether the full set or a subset with its required dependencies.</span><br><br><span class="hl">As coding agents become more involved across the software ecosystem, repositories—already layered with years of optional features, compatibility layers and scattered abstractions—are growing increasingly bloated. This bloat raises the cognitive load of understanding, modifying and running code—slowing down developers and directly driving up token costs for coding agents [19, 45, 51]. Yet simply compressing code into fewer lines does not lower this cognitive load; the codebase needs clearer module structure and fewer unnecessary dependencies. To this end, we present <b><i>nanolize</i></b>, which rewrites a bloated repository into a compact <i>nano</i> repository (Fig. 1), removing redundant structure while preserving either full-repository behavior or only selected features and their required dependencies.</span>`;
+      boxP2.innerHTML = `<span class="abs-label">Paragraph 2（修改前 vs. 修改后）</span><span class="hl">Achieving such structural reduction requires rethinking how codebases are simplified.</span> Editing an existing codebase in place leaves its file layout and legacy abstractions intact, giving little room to shrink. Instead, once the user selects the target features, <span class="del">an author agent rewrites</span> <span class="hl"><b><i>nanolize</i></b> rebuilds</span> the repository from scratch in a fresh workspace—working from a <i>behavioral specification</i> of the public interfaces and behavior callers rely on, <span class="del">and cuts comments and documentation down to what an agent needs to work with the code</span> <span class="hl">while trimming comments and documentation to what agents need</span>. Yet rewriting from scratch shifts the risk to verification: existing tests often miss broken features, and capable agents may pass weak evaluations by tailoring code to visible tests, loosening checks or copying the original code. <b><i>nanolize</i></b> addresses this through a single design principle—<i>anti-hacking to ensure functional consistency</i> (Fig. 2, top)—<span class="del">A firewall separates writing from checking:</span> <span class="hl">enforced by a firewall between writing and checking roles:</span> a <i>test designer</i> strengthens and freezes behavior checks on the original repository without ever seeing new code, <span class="del">the author never sees test files,</span> <span class="hl">an <i>author</i> agent writes new code without ever seeing test files,</span> and deterministic <i>verifier</i> code—not a model—decides what passes.`;
+    }
+  };
+
+  const syncBar = () => {
+    const tweaks = [...document.querySelectorAll(".cd")].filter(c => c.querySelector(".pl.on").value === "tweak").length;
+    barNote.textContent = tweaks === 0 ? "5/5 项均为确认通过" : `有 ${tweaks} 项标记需再微调`;
+  };
+
+  document.querySelectorAll(".cd").forEach(c => {
+    c.querySelectorAll(".pl").forEach(b => {
+      b.addEventListener("click", () => {
+        c.querySelectorAll(".pl").forEach(x => x.classList.remove("on"));
+        b.classList.add("on");
+        syncBar();
+      });
+    });
+  });
+
+  tabClean.addEventListener("click", () => { diffMode = false; tabClean.classList.add("on"); tabDiff.classList.remove("on"); render(); });
+  tabDiff.addEventListener("click", () => { diffMode = true; tabDiff.classList.add("on"); tabClean.classList.remove("on"); render(); });
+
+  document.getElementById("btnCopy").addEventListener("click", () => {
+    const lines = ["【nanolize 引言 12月2日 #1–#5 更新审阅结果】"];
+    document.querySelectorAll(".cd").forEach(c => {
+      const p = c.querySelector(".pl.on");
+      const note = (c.querySelector(".note-in")?.value || "").trim();
+      let s = `- ${c.dataset.lb}：${p.dataset.cp}`;
+      if (note) s += `（备注：${note}）`;
+      lines.push(s);
+    });
+    const txt = lines.join("\n");
+    navigator.clipboard?.writeText(txt).catch(() => {});
+    tip("已复制审阅结果，可直接粘贴");
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
